@@ -1,0 +1,1454 @@
+{
+  "approvedBy": "orchestrator",
+  "document": {
+    "events": {},
+    "module": "runs",
+    "operations": {
+      "budget_check": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "runId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "runs.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "runId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "allowed": true,
+              "callsLeft": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "runId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "allowed": {
+              "type": "boolean"
+            },
+            "callsLeft": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "callsLeft",
+            "allowed"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Reports the calls left in a run's budget (CORE-07).",
+        "usesAi": false
+      },
+      "cap_check": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "dailyCap": 1,
+              "lane": "on_device"
+            },
+            "name": "default",
+            "output": {
+              "allowed": true,
+              "remaining": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "dailyCap": [
+            "N-28"
+          ],
+          "lane": [
+            "N-28"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dailyCap": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "lane": {
+              "enum": [
+                "on_device",
+                "in_cloud"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "lane"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "allowed": {
+              "type": "boolean"
+            },
+            "remaining": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "remaining",
+            "allowed"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Reports the daily cloud calls left under the account's cap (CORE-21, CORE-22).",
+        "usesAi": false
+      },
+      "describe": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "contractHash": "0",
+              "module": "example",
+              "version": "1.0.0"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "contractHash": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "module",
+            "version",
+            "contractHash"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "finish_run": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "opId": "op-1",
+              "outcome": "label",
+              "runId": "id-1"
+            }
+          },
+          "rejected": {
+            "input": {
+              "opId": "op-1",
+              "outcome": "label",
+              "runId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "runs.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "runs.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "opId": "op-1",
+              "outcome": "label",
+              "runId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "run": {
+                "id": "id-1",
+                "run": {
+                  "lane": "on_device",
+                  "outcome": "label",
+                  "startedAt": "2026-11-24T09:00:00.000Z"
+                },
+                "tally": {
+                  "calls": 1,
+                  "costMicros": 1
+                }
+              }
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "outcome": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "runId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "runId",
+            "outcome"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "run": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "run": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "lane": {
+                      "enum": [
+                        "on_device",
+                        "in_cloud"
+                      ],
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "startedAt": {
+                      "format": "date-time",
+                      "maxLength": 40,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "startedAt",
+                    "lane",
+                    "outcome"
+                  ],
+                  "type": "object"
+                },
+                "tally": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "calls": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "costMicros": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "calls",
+                    "costMicros"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "run",
+                "tally"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "run"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Closes a run and writes its trace summary (CORE-14).",
+        "usesAi": false
+      },
+      "health": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "dependencies": {},
+              "ready": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "dependencies": {
+              "additionalProperties": {
+                "enum": [
+                  "up",
+                  "down"
+                ],
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "ready": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ready",
+            "dependencies"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "lane_compare": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "days": 1
+            },
+            "name": "default",
+            "output": {
+              "cloudCalls": 1,
+              "costMicros": 1,
+              "onDeviceShare": 0.5
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "days": [
+            "N-28"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "days": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "cloudCalls": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "costMicros": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "onDeviceShare": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "onDeviceShare",
+            "cloudCalls",
+            "costMicros"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Compares lanes over a period for the lane view and the home metric (CORE-15, CORE-17).",
+        "usesAi": false
+      },
+      "lane_decision": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "capReached": true,
+              "mode": "prefer_on_device",
+              "online": true,
+              "sensitive": true,
+              "tie": true
+            },
+            "name": "default",
+            "output": {
+              "lane": "on_device",
+              "queued": true,
+              "reason": "device_default"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "lane": [
+            "N-28"
+          ],
+          "mode": [
+            "N-28"
+          ],
+          "reason": [
+            "N-28"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "capReached": {
+              "type": "boolean"
+            },
+            "mode": {
+              "enum": [
+                "prefer_on_device",
+                "only_on_device",
+                "prefer_in_cloud",
+                "only_in_cloud"
+              ],
+              "type": "string"
+            },
+            "online": {
+              "type": "boolean"
+            },
+            "sensitive": {
+              "type": "boolean"
+            },
+            "tie": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "mode",
+            "tie",
+            "sensitive",
+            "online",
+            "capReached"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "lane": {
+              "enum": [
+                "on_device",
+                "in_cloud"
+              ],
+              "type": "string"
+            },
+            "queued": {
+              "type": "boolean"
+            },
+            "reason": {
+              "enum": [
+                "device_default",
+                "tie_escalation",
+                "sensitive_lock",
+                "forest_mode",
+                "offline",
+                "cap_reached"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "reason",
+            "queued"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Chooses the lane: the cloud only for a tie, never for a sensitive specimen (CORE-07, CORE-11, CORE-28).",
+        "usesAi": false
+      },
+      "list_runs": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "cursor": "cursor-1",
+              "limit": 25
+            },
+            "name": "default",
+            "output": {
+              "items": [
+                {
+                  "id": "id-1",
+                  "run": {
+                    "lane": "on_device",
+                    "outcome": "label",
+                    "startedAt": "2026-11-24T09:00:00.000Z"
+                  },
+                  "tally": {
+                    "calls": 1,
+                    "costMicros": 1
+                  }
+                }
+              ],
+              "nextCursor": "cursor-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "cursor": [
+            "N-35",
+            "N-28"
+          ],
+          "limit": [
+            "N-35",
+            "N-28"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "limit": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": {
+          "defaultLimit": 25,
+          "maxLimit": 100,
+          "ordering": "startedAt descending",
+          "pagination": "cursor"
+        },
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-35",
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "run": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "lane": {
+                        "enum": [
+                          "on_device",
+                          "in_cloud"
+                        ],
+                        "type": "string"
+                      },
+                      "outcome": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "startedAt": {
+                        "format": "date-time",
+                        "maxLength": 40,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "startedAt",
+                      "lane",
+                      "outcome"
+                    ],
+                    "type": "object"
+                  },
+                  "tally": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "calls": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "costMicros": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "calls",
+                      "costMicros"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "id",
+                  "run",
+                  "tally"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "nextCursor": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Lists runs with lane, calls and cost (CORE-14, CORE-17).",
+        "usesAi": false
+      },
+      "probe_capabilities": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "browser": "label"
+            },
+            "name": "default",
+            "output": {
+              "cloud": true,
+              "onDevice": "available"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "onDevice": [
+            "N-28"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "browser": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "browser"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "cloud": {
+              "type": "boolean"
+            },
+            "onDevice": {
+              "enum": [
+                "available",
+                "downloadable",
+                "downloading",
+                "unavailable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "onDevice",
+            "cloud"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Reports what the browser can run on the device and whether the cloud lane answers (CORE-12).",
+        "usesAi": false
+      },
+      "proof_report": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "scenarioIds": [
+                "id-1"
+              ]
+            },
+            "name": "default",
+            "output": {
+              "agreement": 0.5,
+              "cloudCalls": 1,
+              "rows": 1,
+              "sensitiveInCloud": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "scenarioIds": {
+              "items": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            }
+          },
+          "required": [
+            "scenarioIds"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 6000,
+          "p50": 200,
+          "p95": 1500
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "agreement": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "cloudCalls": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rows": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sensitiveInCloud": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "rows",
+            "agreement",
+            "cloudCalls",
+            "sensitiveInCloud"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "L",
+        "summary": "Builds the measured three-arm table from recorded runs (CORE-17).",
+        "usesAi": false
+      },
+      "record_call": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": 3000,
+        "deprecated": null,
+        "errorExamples": {
+          "conflict": {
+            "input": {
+              "lane": "on_device",
+              "opId": "op-1",
+              "prompt": "One sentence.",
+              "role": "extractor",
+              "runId": "id-1",
+              "sensitive": true
+            }
+          },
+          "model_unavailable": {
+            "input": {
+              "lane": "on_device",
+              "opId": "op-1",
+              "prompt": "One sentence.",
+              "role": "narrator",
+              "runId": "id-1",
+              "sensitive": true
+            }
+          },
+          "rejected": {
+            "input": {
+              "lane": "on_device",
+              "opId": "op-1",
+              "prompt": "One sentence.",
+              "role": "extractor",
+              "runId": "id-1",
+              "sensitive": true
+            }
+          }
+        },
+        "errors": {
+          "conflict": {
+            "class": "conflict",
+            "code": "runs.conflict",
+            "meaning": "The state changed since it was read; read again and retry.",
+            "retryable": false
+          },
+          "model_unavailable": {
+            "class": "upstream_unavailable",
+            "code": "runs.model_unavailable",
+            "meaning": "No model could answer: the lane asked for is not available on this device or in the cloud; the message names which.",
+            "retryable": true
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "runs.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "lane": "on_device",
+              "opId": "op-1",
+              "prompt": "One sentence.",
+              "role": "extractor",
+              "runId": "id-1",
+              "sensitive": true
+            },
+            "name": "default",
+            "output": {
+              "provenance": {
+                "at": "2026-11-24T09:00:00.000Z",
+                "cost": {
+                  "callId": "id-1",
+                  "costMicros": 1
+                },
+                "via": {
+                  "lane": "on_device",
+                  "model": "label"
+                }
+              },
+              "text": "One sentence."
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "lane": [
+            "N-28"
+          ],
+          "role": [
+            "N-28"
+          ],
+          "sensitive": [
+            "N-28"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "lane": {
+              "enum": [
+                "on_device",
+                "in_cloud"
+              ],
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "prompt": {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            "role": {
+              "enum": [
+                "extractor",
+                "planner",
+                "actor",
+                "reasoner",
+                "illustrator",
+                "narrator"
+              ],
+              "type": "string"
+            },
+            "runId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sensitive": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "opId",
+            "runId",
+            "role",
+            "lane",
+            "prompt"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 9000,
+          "p50": 1500,
+          "p95": 6000
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "provenance": {
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "format": "date-time",
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                "cost": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "callId": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "costMicros": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "costMicros"
+                  ],
+                  "type": "object"
+                },
+                "via": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "lane": {
+                      "enum": [
+                        "on_device",
+                        "in_cloud"
+                      ],
+                      "type": "string"
+                    },
+                    "model": {
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "lane",
+                    "model"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "via",
+                "cost",
+                "at"
+              ],
+              "type": "object"
+            },
+            "text": {
+              "maxLength": 2000,
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "provenance"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Makes one model call through the lane chosen and records its provenance and cost (CORE-04, CORE-13).",
+        "usesAi": true
+      },
+      "start_run": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "conflict": {
+            "input": {
+              "mode": "prefer_on_device",
+              "opId": "op-1",
+              "specimenIds": [
+                "id-1"
+              ]
+            }
+          },
+          "rejected": {
+            "input": {
+              "mode": "prefer_on_device",
+              "opId": "op-1",
+              "specimenIds": []
+            }
+          }
+        },
+        "errors": {
+          "conflict": {
+            "class": "conflict",
+            "code": "runs.conflict",
+            "meaning": "The state changed since it was read; read again and retry.",
+            "retryable": false
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "runs.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "mode": "prefer_on_device",
+              "opId": "op-1",
+              "specimenIds": [
+                "id-1"
+              ]
+            },
+            "name": "default",
+            "output": {
+              "budgetCalls": 1,
+              "runId": "id-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "mode": [
+            "N-28"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "prefer_on_device",
+                "only_on_device",
+                "prefer_in_cloud",
+                "only_in_cloud"
+              ],
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "specimenIds": {
+              "items": {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            }
+          },
+          "required": [
+            "opId",
+            "specimenIds",
+            "mode"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-28"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "budgetCalls": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "runId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "runId",
+            "budgetCalls"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Starts an agent run with its call budget (CORE-07, CORE-14).",
+        "usesAi": false
+      }
+    },
+    "rulesHash": null,
+    "schema": 1,
+    "version": "1.2.1"
+  },
+  "hash": "76a050738efde222ded7b507757084c2acd39ce51244292adca56ee92bf0f7f3",
+  "lockedAt": "2026-11-25T20:50:25.940Z",
+  "module": "runs",
+  "rulesHash": null,
+  "schema": 1,
+  "version": "1.2.1"
+}

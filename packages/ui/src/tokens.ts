@@ -1,0 +1,85 @@
+export const tokens = {
+  color: {
+    light: {
+      bg: "#FFFFFF",
+      fg: "#0A0A0A",
+      muted: "#F4F4F5",
+      border: "#E4E4E7",
+      accent: "#4F46E5",
+      accentContrast: "#FFFFFF",
+      success: "#16A34A",
+      warning: "#EA580C",
+      danger: "#DC2626",
+    },
+    dark: {
+      bg: "#0A0A0A",
+      fg: "#FAFAFA",
+      muted: "#27272A",
+      border: "#3F3F46",
+      accent: "#818CF8",
+      accentContrast: "#0A0A0A",
+      success: "#4ADE80",
+      warning: "#FB923C",
+      danger: "#F87171",
+    },
+  },
+  typography: {
+    fontFamily: {
+      sans: "Inter, system-ui, sans-serif",
+      mono: "JetBrains Mono, monospace",
+    },
+    fontSize: {
+      xs: "12px",
+      sm: "14px",
+      base: "16px",
+      lg: "18px",
+      xl: "20px",
+      "2xl": "24px",
+    },
+    fontWeight: {
+      normal: "400",
+      medium: "500",
+      semibold: "600",
+      bold: "700",
+    },
+    lineHeight: {
+      tight: "1.25",
+      base: "1.5",
+      relaxed: "1.625",
+    },
+  },
+  spacing: {
+    "0": "0",
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+  },
+  radius: {
+    sm: "4px",
+    md: "8px",
+    lg: "12px",
+    xl: "16px",
+    full: "9999px",
+  },
+  elevation: {
+    sm: "0 1px 2px rgba(0,0,0,0.05)",
+    md: "0 4px 6px rgba(0,0,0,0.07)",
+    lg: "0 10px 15px rgba(0,0,0,0.10)",
+  },
+  motion: {
+    duration: {
+      fast: "150ms",
+      base: "250ms",
+      slow: "350ms",
+    },
+    easing: {
+      easeOut: "cubic-bezier(0,0,0.2,1)",
+    },
+  },
+} as const;

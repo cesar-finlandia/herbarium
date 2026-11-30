@@ -1,0 +1,8 @@
+{
+  "title": "Ops",
+  "panels": [
+    { "title": "Queue depth", "query": "SELECT product_id, depth FROM queue_depth", "visualization": "timeseries" },
+    { "title": "Provider failure rate", "query": "SELECT provider, rate FROM provider_failure", "visualization": "timeseries" },
+    { "title": "Status feed", "query": "SELECT component, state FROM status_current", "visualization": "stat" }
+  ]
+}

@@ -1,0 +1,175 @@
+@import "./help.css";
+/* The shared craft tokens and classes every product maps its own colours onto. */
+/* Binds product-ui.spec.md sections 4 to 6: neutral --k-* tokens, light and dark columns. */
+:root {
+  --k-bg: #F7F6F3;
+  --k-bg-elevated: #FFFFFF;
+  --k-bg-sunken: #EFEDE8;
+  --k-border: #DAD7D0;
+  --k-border-strong: #B9B5AB;
+  --k-text: #1B1C1F;
+  --k-text-muted: #5A5C61;
+  --k-text-inverse: #FFFFFF;
+  --k-accent: #2F5D8A;
+  --k-accent-hover: #244A70;
+  --k-accent-contrast: #FFFFFF;
+  --k-success: #2E6B45;
+  --k-warning: #8A5A12;
+  --k-danger: #A33A2F;
+  --k-degraded: #6A5A8A;
+  --k-focus: #2F5D8A;
+  --k-radius-card: 12px;
+  --k-radius-control: 8px;
+  --k-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --k-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --k-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.14);
+  --k-motion: 200ms;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --k-bg: #16171A;
+  --k-bg-elevated: #1F2125;
+  --k-bg-sunken: #111214;
+  --k-border: #31343A;
+  --k-border-strong: #4A4E56;
+  --k-text: #ECEBE7;
+  --k-text-muted: #A4A6AB;
+  --k-text-inverse: #16171A;
+  --k-accent: #7DAFE0;
+  --k-accent-hover: #97C0E8;
+  --k-accent-contrast: #0F1A26;
+  --k-success: #6CC38C;
+  --k-warning: #E0B060;
+  --k-danger: #EE8F85;
+  --k-degraded: #B5A5D8;
+  --k-focus: #7DAFE0;
+  --k-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --k-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --k-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+.k-surface {
+  border: 1px solid var(--k-border);
+  border-radius: var(--k-radius-card);
+  background: var(--k-bg-elevated);
+  color: var(--k-text);
+}
+
+.k-surface-panel {
+  box-shadow: var(--k-shadow-1);
+}
+
+.k-surface-card {
+  box-shadow: var(--k-shadow-2);
+}
+
+.k-surface-inset {
+  box-shadow: none;
+  background: var(--k-bg-sunken);
+}
+
+.k-label {
+  color: var(--k-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.k-support {
+  color: var(--k-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.k-metric-value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-metric] {
+  font-variant-numeric: tabular-nums;
+}
+
+.k-metric-hero {
+  font-size: 64px;
+  line-height: 1.1;
+}
+
+.k-theme-fixed {
+  position: fixed;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 50;
+}
+
+.k-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.k-toggle:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+}
+
+.k-toggle-pill {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--k-border-strong);
+  background: var(--k-bg-sunken);
+}
+
+.k-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  transition: transform var(--k-motion) ease;
+}
+
+.k-toggle[data-dark="true"] .k-toggle-thumb {
+  transform: translateX(24px);
+}
+
+[dir="rtl"] .k-toggle[data-dark="true"] .k-toggle-thumb {
+  transform: translateX(-24px);
+}
+
+.k-toggle-icon {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--k-text-muted);
+  pointer-events: none;
+}
+
+.k-toggle-icon[data-icon="sun"] {
+  inset-inline-start: 7px;
+}
+
+.k-toggle-icon[data-icon="moon"] {
+  inset-inline-end: 7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

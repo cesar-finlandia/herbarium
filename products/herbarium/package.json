@@ -1,0 +1,19 @@
+{
+  "name": "@fp/herbarium",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.11.0 <23"
+  },
+  "dependencies": {
+    "zod": "3.23.8",
+    "@fp/contract": "workspace:*",
+    "@fp/kernel": "workspace:*",
+    "@fp/onboarding": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "android:build": "pnpm --workspace-root product android build herbarium --variant debug"
+  }
+}

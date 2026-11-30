@@ -1,0 +1,1172 @@
+{
+  "approvedBy": "Orchestrator",
+  "document": {
+    "events": {},
+    "module": "settings",
+    "operations": {
+      "account_profile": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "circleCount": 1,
+              "createdAt": "2026-11-24T09:00:00.000Z",
+              "displayName": "label"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "circleCount": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "createdAt": {
+              "format": "date-time",
+              "maxLength": 40,
+              "type": "string"
+            },
+            "displayName": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "displayName",
+            "createdAt",
+            "circleCount"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Returns the account profile (CORE-22).",
+        "usesAi": false
+      },
+      "describe": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "contractHash": "0",
+              "module": "example",
+              "version": "1.0.0"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "contractHash": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "module",
+            "version",
+            "contractHash"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "get_settings": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "settings": {
+                "lanes": {
+                  "defaultLane": "prefer_on_device",
+                  "forestMode": true
+                },
+                "limits": {
+                  "dailyCloudCap": 1,
+                  "retentionDays": 1
+                },
+                "sensitiveDefault": true
+              }
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "settings": {
+              "additionalProperties": false,
+              "properties": {
+                "lanes": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "defaultLane": {
+                      "enum": [
+                        "prefer_on_device",
+                        "only_on_device",
+                        "prefer_in_cloud",
+                        "only_in_cloud"
+                      ],
+                      "type": "string"
+                    },
+                    "forestMode": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "defaultLane",
+                    "forestMode"
+                  ],
+                  "type": "object"
+                },
+                "limits": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dailyCloudCap": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "retentionDays": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "dailyCloudCap",
+                    "retentionDays"
+                  ],
+                  "type": "object"
+                },
+                "sensitiveDefault": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "lanes",
+                "limits",
+                "sensitiveDefault"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "settings"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Returns the account's settings (CORE-22).",
+        "usesAi": false
+      },
+      "health": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "dependencies": {},
+              "ready": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "dependencies": {
+              "additionalProperties": {
+                "enum": [
+                  "up",
+                  "down"
+                ],
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "ready": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ready",
+            "dependencies"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "operator_flags": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "degradedBanner": true,
+              "pauseCloud": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "degradedBanner": {
+              "type": "boolean"
+            },
+            "pauseCloud": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "pauseCloud",
+            "degradedBanner"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Returns the operator's switches, so the app can show the named paused state (CORE-21, CORE-23).",
+        "usesAi": false
+      },
+      "request_deletion": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "confirmation": "label",
+              "opId": "op-1"
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "settings.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "confirmation": "DELETE MY ACCOUNT",
+              "opId": "op-1"
+            },
+            "name": "default",
+            "output": {
+              "purgeAfter": "2026-11-24T09:00:00.000Z",
+              "requestId": "id-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "confirmation": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "confirmation"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "purgeAfter": {
+              "format": "date-time",
+              "maxLength": 40,
+              "type": "string"
+            },
+            "requestId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "requestId",
+            "purgeAfter"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Starts account deletion after the person confirms it (CORE-22).",
+        "usesAi": false
+      },
+      "request_export": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "opId": "op-1"
+            },
+            "name": "default",
+            "output": {
+              "requestId": "id-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "requestId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "requestId"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Starts the export of all account data (CORE-18, data rights).",
+        "usesAi": false
+      },
+      "set_caps": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "dailyCloudCap": 1,
+              "opId": "op-1"
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "settings.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "dailyCloudCap": 1,
+              "opId": "op-1"
+            },
+            "name": "default",
+            "output": {
+              "settings": {
+                "lanes": {
+                  "defaultLane": "prefer_on_device",
+                  "forestMode": true
+                },
+                "limits": {
+                  "dailyCloudCap": 1,
+                  "retentionDays": 1
+                },
+                "sensitiveDefault": true
+              }
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dailyCloudCap": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "dailyCloudCap"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "settings": {
+              "additionalProperties": false,
+              "properties": {
+                "lanes": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "defaultLane": {
+                      "enum": [
+                        "prefer_on_device",
+                        "only_on_device",
+                        "prefer_in_cloud",
+                        "only_in_cloud"
+                      ],
+                      "type": "string"
+                    },
+                    "forestMode": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "defaultLane",
+                    "forestMode"
+                  ],
+                  "type": "object"
+                },
+                "limits": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dailyCloudCap": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "retentionDays": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "dailyCloudCap",
+                    "retentionDays"
+                  ],
+                  "type": "object"
+                },
+                "sensitiveDefault": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "lanes",
+                "limits",
+                "sensitiveDefault"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "settings"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Sets the daily cloud cap within the operator's limits (CORE-22).",
+        "usesAi": false
+      },
+      "set_operator_flag": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "flag": "pause_cloud",
+              "opId": "op-1",
+              "value": true
+            },
+            "name": "default",
+            "output": {
+              "flag": "label",
+              "value": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "flag": [
+            "N-30"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "flag": {
+              "enum": [
+                "pause_cloud",
+                "degraded_banner"
+              ],
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "opId",
+            "flag",
+            "value"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "flag": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "flag",
+            "value"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Sets an operator flag such as the cloud pause switch (CORE-21, CORE-23).",
+        "usesAi": false
+      },
+      "set_settings": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "defaultLane": "prefer_on_device",
+              "displayName": "label",
+              "forestMode": true,
+              "opId": "op-1",
+              "retentionDays": 1,
+              "sensitiveDefault": true
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "settings.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "defaultLane": "prefer_on_device",
+              "displayName": "label",
+              "forestMode": true,
+              "opId": "op-1",
+              "retentionDays": 1,
+              "sensitiveDefault": true
+            },
+            "name": "default",
+            "output": {
+              "settings": {
+                "lanes": {
+                  "defaultLane": "prefer_on_device",
+                  "forestMode": true
+                },
+                "limits": {
+                  "dailyCloudCap": 1,
+                  "retentionDays": 1
+                },
+                "sensitiveDefault": true
+              }
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "defaultLane": [
+            "N-30"
+          ],
+          "displayName": [
+            "N-30"
+          ],
+          "forestMode": [
+            "N-30"
+          ],
+          "retentionDays": [
+            "N-30"
+          ],
+          "sensitiveDefault": [
+            "N-30"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "defaultLane": {
+              "enum": [
+                "prefer_on_device",
+                "only_on_device",
+                "prefer_in_cloud",
+                "only_in_cloud"
+              ],
+              "type": "string"
+            },
+            "displayName": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "forestMode": {
+              "type": "boolean"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "retentionDays": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sensitiveDefault": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "opId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "settings": {
+              "additionalProperties": false,
+              "properties": {
+                "lanes": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "defaultLane": {
+                      "enum": [
+                        "prefer_on_device",
+                        "only_on_device",
+                        "prefer_in_cloud",
+                        "only_in_cloud"
+                      ],
+                      "type": "string"
+                    },
+                    "forestMode": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "defaultLane",
+                    "forestMode"
+                  ],
+                  "type": "object"
+                },
+                "limits": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dailyCloudCap": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "retentionDays": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "dailyCloudCap",
+                    "retentionDays"
+                  ],
+                  "type": "object"
+                },
+                "sensitiveDefault": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "lanes",
+                "limits",
+                "sensitiveDefault"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "settings"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Changes settings inside their bounds (CORE-22).",
+        "usesAi": false
+      },
+      "spend_summary": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "days": 1
+            },
+            "name": "default",
+            "output": {
+              "capMicros": 1,
+              "rows": [
+                {
+                  "account": "label",
+                  "day": "2026-11-24T09:00:00.000Z",
+                  "spend": {
+                    "calls": 1,
+                    "costMicros": 1
+                  }
+                }
+              ],
+              "todayMicros": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "days": [
+            "N-30"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "days": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-30"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "capMicros": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rows": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "account": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "day": {
+                    "format": "date-time",
+                    "maxLength": 40,
+                    "type": "string"
+                  },
+                  "spend": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "calls": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "costMicros": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "costMicros",
+                      "calls"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "day",
+                  "account",
+                  "spend"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "todayMicros": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "rows",
+            "todayMicros",
+            "capMicros"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Summarises cloud spend per day and per account for the operator (CORE-15, CORE-23).",
+        "usesAi": false
+      }
+    },
+    "rulesHash": null,
+    "schema": 1,
+    "version": "1.3.0"
+  },
+  "hash": "6e993a5c05ad4c91b48b4471558a7e4ac79a876a234f8d12a3bfafae865aa477",
+  "lockedAt": "2026-11-24T16:16:56.397Z",
+  "module": "settings",
+  "rulesHash": null,
+  "schema": 1,
+  "version": "1.3.0"
+}

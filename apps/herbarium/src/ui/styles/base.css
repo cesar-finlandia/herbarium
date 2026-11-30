@@ -1,0 +1,80 @@
+/* base.css: the element stylesheet of Herbarium, candidate C (Field slate). Every bare HTML element of the application content root is styled; tokens only. */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; background: var(--hb-bg); color: var(--hb-text); font: 400 15px/22px var(--hb-font-text); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--hb-focus); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--hb-font-display); color: var(--hb-text); margin: 0 0 8px; text-wrap: balance; }
+h1 { font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 16px; line-height: 22px; font-weight: 700; }
+p { margin: 0 0 12px; max-width: 62ch; }
+a { color: var(--hb-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--hb-accent-hover); }
+label { display: block; font: 600 13px/18px var(--hb-font-text); color: var(--hb-text-muted); margin: 0 0 4px; }
+input, select, textarea { display: block; width: 100%; min-height: 44px; padding: 10px 12px; font: 400 15px/22px var(--hb-font-text); color: var(--hb-text); background: var(--hb-bg-sunken); border: 1px solid var(--hb-border-strong); border-radius: var(--hb-radius-control); }
+textarea { min-height: 96px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--hb-text-muted); }
+input:disabled, select:disabled, textarea:disabled, button:disabled { opacity: 0.55; cursor: not-allowed; }
+input[type="checkbox"], input[type="radio"] { display: inline-block; width: 20px; min-height: 20px; accent-color: var(--hb-accent); }
+/* Round-01 change 3: no browser-default controls — the file picker and the
+   range slider use the same accent, type and radius as the other controls. */
+input[type="file"] { padding: 8px 12px; }
+input[type="file"]::file-selector-button { min-height: 36px; margin-right: 12px; padding: 6px 14px; font: 600 14px/20px var(--hb-font-text); color: var(--hb-accent-contrast); background: var(--hb-accent); border: 1px solid var(--hb-accent); border-radius: var(--hb-radius-control); cursor: pointer; }
+/* Round-07 change 1 (WU-DASH-11): the native slider thumb paints a pixel past each
+   end of the track, which reads as a clipped label; the range input keeps a pixel
+   of air on both sides so the control ends where its box ends. */
+input[type="range"] { width: calc(100% - 2px); margin: 0 1px; padding: 0; accent-color: var(--hb-accent); }
+button { min-height: 44px; padding: 10px 16px; font: 600 15px/22px var(--hb-font-text); color: var(--hb-accent-contrast); background: var(--hb-accent); border: 1px solid var(--hb-accent); border-radius: var(--hb-radius-control); cursor: pointer; }
+button:hover { background: var(--hb-accent-hover); border-color: var(--hb-accent-hover); }
+button[data-variant="quiet"] { color: var(--hb-text); background: transparent; border-color: var(--hb-border-strong); }
+button[data-variant="quiet"]:hover { background: var(--hb-bg-raised); }
+/* CRF-05: every table keeps a fixed full-width layout so a full day-log never
+   spills past a one-hand viewport; long words may break anywhere. */
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font: 600 13px/18px var(--hb-font-text); color: var(--hb-text-muted); padding: 8px 12px; border-bottom: 1px solid var(--hb-border-strong); overflow-wrap: anywhere; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--hb-border); vertical-align: top; overflow-wrap: anywhere; }
+/* Walk defect W-02 (WU-E2E-07): adjacent buttons never wrap (JSX drops the
+   whitespace between them), so a wide pair clips its card at 390 px. */
+.hb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+tr:hover td { background: var(--hb-bg-raised); }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin: 0 0 4px; }
+dl { margin: 0 0 12px; }
+dt { font: 600 13px/18px var(--hb-font-text); color: var(--hb-text-muted); }
+dd { margin: 0 0 8px; }
+fieldset { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--hb-border); border-radius: var(--hb-radius-card); }
+legend { padding: 0 6px; font: 600 13px/18px var(--hb-font-text); color: var(--hb-text-muted); }
+details { margin: 0 0 12px; padding: 8px 12px; background: var(--hb-bg-elevated); border: 1px solid var(--hb-border); border-radius: var(--hb-radius-card); }
+/* The dashboard's overflow grouping is a transparent wrapper, not a card: its widgets
+   carry their own surfaces, and a card background here reads as no separation. */
+details.k-more { background: transparent; border-color: transparent; }
+/* WU-DASH-08 spill finding: under 700 px the appbar's destination links spill past
+   the viewport (the bottom bar is the phone navigation, so the row is a duplicate).
+   The row takes its own line and the links turn icon-only; every anchor keeps its
+   accessible name through aria-label, so no destination is lost. */
+@media (max-width: 699px) {
+  .hb-appbar { height: auto; row-gap: 4px; padding-bottom: 8px; }
+  .hb-appbar-nav { flex-basis: 100%; order: 9; overflow-x: visible; justify-content: space-around; }
+  .hb-appbar-nav a { min-width: 44px; min-height: 44px; justify-content: center; }
+  .hb-appbar-nav .hb-top-link-label { display: none; }
+}
+/* Round-01 change 2: the bottom bar is the phone destinations (under 700 px
+   and in the Android app); at desktop widths the app bar carries them. */
+.hb-bottombar { display: flex; }
+@media (min-width: 700px) {
+  .hb-bottombar { display: none; }
+}
+/* Round-02 change 1: under 700 px the app bar keeps lockup, Log out and the
+   toggle; the account name hides so four items no longer share one row. */
+@media (max-width: 699px) {
+  .hb-username { display: none; }
+}
+summary { cursor: pointer; font: 600 15px/22px var(--hb-font-text); }
+code { font: 500 13px/20px var(--hb-font-mono); padding: 0 5px; background: var(--hb-bg-sunken); border: 1px solid var(--hb-border); border-radius: 4px; }
+hr { height: 1px; margin: 16px 0; border: 0; background: var(--hb-border); }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+/* DP-WEB-07: the shared record photographs keep their aspect and never spill
+   past a one-hand viewport. */
+img[data-shared-photo] { display: block; max-width: 100%; height: auto; margin: 0 0 8px; }

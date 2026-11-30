@@ -1,0 +1,40 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@fp/ui": ["./src/index.ts"],
+      "@fp/ui/*": ["./src/*"],
+      "@fp/kernel": ["../kernel/src/index.ts"],
+      "@fp/kernel/*": ["../kernel/src/*"],
+      "@fp/identity": ["../identity/src/index.ts"],
+      "@fp/identity/*": ["../identity/src/*"],
+      "@fp/run": ["../run/src/index.ts"],
+      "@fp/run/*": ["../run/src/*"],
+      "@fp/contract": ["../contract/src/index.ts"],
+      "@fp/contract/*": ["../contract/src/*"],
+      "@fp/chassis": ["../chassis/src/index.ts"],
+      "@fp/chassis/*": ["../chassis/src/*"],
+      "@fp/billing": ["../billing/src/index.ts"],
+      "@fp/billing/*": ["../billing/src/*"],
+      "@fp/catalog": ["../catalog/src/index.ts"],
+      "@fp/catalog/*": ["../catalog/src/*"],
+      "@fp/content": ["../../content/index.ts"],
+      "@fp/content/*": ["../../content/*"],
+      "@fp/lint-rules": ["../../tooling/lint-rules/src/index.ts"],
+      "@fp/lint-rules/*": ["../../tooling/lint-rules/src/*"],
+      "@fp/personal-catalog": ["../personal-catalog/src/index.ts"],
+      "@fp/engage": ["../engage/src/index.ts"],
+      "@fp/tool-kit": ["../tool-kit/src/index.ts"],
+      "@fp/play-kit": ["../play-kit/src/index.ts"]
+    },
+    "lib": ["ES2023", "DOM"],
+    "exactOptionalPropertyTypes": false,
+    "noUncheckedIndexedAccess": false,
+    "outDir": "dist",
+    "rootDir": "../../"
+  },
+  "include": ["src"]
+}

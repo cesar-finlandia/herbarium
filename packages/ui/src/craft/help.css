@@ -1,0 +1,542 @@
+
+/* The help popover kit: trigger, portal frame, rich text.
+ * Binds design_documents/pipeline/specs/help-content.spec.md sections 3-4.
+ * Only --k-* tokens; every token carries the neutral fallback a product
+ * without that alias gets. */
+
+/* Trigger: a 28 px plate on a 44 px touch target (padding, not size). */
+.k-help-btn {
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.k-help-btn svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+  border-radius: 50%;
+  color: var(--k-accent, #2F6FED);
+  background: var(--k-accent-soft, color-mix(in srgb, var(--k-accent, #2F6FED) 12%, transparent));
+  transition: background-color 120ms, color 120ms;
+}
+
+.k-help-btn svg circle,
+.k-help-btn svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.k-help-btn:hover svg,
+.k-help-btn[aria-expanded="true"] svg {
+  color: var(--k-accent-contrast, #FFFFFF);
+  background: var(--k-accent, #2F6FED);
+}
+
+.k-help-btn:focus-visible {
+  outline: 2px solid var(--k-focus, #2F6FED);
+  outline-offset: 2px;
+}
+
+/* Portal frame: content widths s/m/l, 3 px accent top rule, notch. */
+.k-help-pop {
+  position: fixed;
+  z-index: 200;
+  min-width: 272px;
+  max-width: min(520px, calc(100vw - 24px));
+  max-height: min(72vh, 520px);
+  min-height: 160px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  resize: both;
+  border: 1px solid var(--k-border, #E2E0D8);
+  border-radius: var(--k-radius-card, 16px);
+  background: var(--k-bg-elevated, #FFFFFF);
+  box-shadow:
+    inset 0 3px 0 var(--k-accent, #2F6FED),
+    var(--k-e3, var(--k-shadow-3, 0 8px 24px rgba(26, 28, 30, 0.18)));
+  color: var(--k-text, #1A1C1E);
+  animation: k-help-in 140ms ease-out;
+}
+
+.k-help-pop.k-help-s {
+  width: 296px;
+}
+
+.k-help-pop.k-help-m {
+  width: 368px;
+}
+
+.k-help-pop.k-help-l {
+  width: 464px;
+}
+
+.k-help-pop:focus {
+  outline: none;
+}
+
+.k-help-pop:focus-visible {
+  outline: 2px solid var(--k-focus, #2F6FED);
+  outline-offset: 2px;
+}
+
+.k-help-pop::-webkit-resizer {
+  width: 14px;
+  height: 14px;
+  background: var(--k-border-strong, #C9C7BE);
+}
+
+/* 10 px notch on the trigger side, pointing at the trigger. */
+.k-help-pop::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--k-bg-elevated, #FFFFFF);
+  border: 1px solid var(--k-border, #E2E0D8);
+  transform: rotate(45deg);
+}
+
+.k-help-pop[data-placement="below-start"]::after,
+.k-help-pop[data-placement="below-end"]::after {
+  top: -6px;
+  left: var(--notch-x, 24px);
+  border-right: none;
+  border-bottom: none;
+}
+
+.k-help-pop[data-placement="above-start"]::after {
+  bottom: -6px;
+  left: var(--notch-x, 24px);
+  border-left: none;
+  border-top: none;
+}
+
+.k-help-pop[data-placement="right"]::after {
+  left: -6px;
+  top: var(--notch-y, 24px);
+  border-right: none;
+  border-top: none;
+}
+
+.k-help-pop[data-placement="left"]::after {
+  right: -6px;
+  top: var(--notch-y, 24px);
+  border-left: none;
+  border-bottom: none;
+}
+
+.k-help-pop[data-placement="sheet"]::after {
+  display: none;
+}
+
+/* Bottom sheet under 640 px viewports. */
+.k-help-sheet {
+  top: auto !important;
+  bottom: 12px;
+  left: 12px !important;
+  right: 12px;
+  width: auto !important; /* beats the content width classes: full width minus 24 px (help-content.spec.md section 3) */
+  max-width: none;
+  max-height: 70vh;
+  resize: none;
+}
+
+/* Header: 24 px icon plate + display title + close. The header stays fixed. */
+.k-help-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px 0;
+}
+
+.k-help-plate {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--k-accent-soft, color-mix(in srgb, var(--k-accent, #2F6FED) 12%, transparent));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k-help-plate svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  color: var(--k-accent, #2F6FED);
+}
+
+.k-help-plate svg circle,
+.k-help-plate svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.k-help-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--k-font-display, "Bricolage Grotesque", Georgia, "Times New Roman", serif);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--k-text, #1A1C1E);
+}
+
+.k-help-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--k-text-muted, #5A5C61);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.k-help-close:hover {
+  color: var(--k-text, #1A1C1E);
+}
+
+.k-help-close:focus-visible {
+  outline: 2px solid var(--k-focus, #2F6FED);
+  outline-offset: 2px;
+}
+
+.k-help-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.k-help-close svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* The body scrolls inside the popover; the page never scrolls. It is a flex
+   child of the popover frame so it fills the space left by the header instead
+   of overflowing past the frame, where no scrollbar could reach it. */
+.k-help-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--k-border-strong, #C9C7BE) transparent;
+  max-width: 62ch;
+  padding: 10px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.k-help-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.k-help-body::-webkit-scrollbar-thumb {
+  background: var(--k-border-strong, #C9C7BE);
+  border-radius: 3px;
+}
+
+.k-help-body::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* 16 px fade at the foot, only while more content waits below. */
+.k-help-fade {
+  position: sticky;
+  bottom: 0;
+  display: none;
+  height: 16px;
+  margin-top: -16px;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--k-bg-elevated, #FFFFFF));
+}
+
+.k-help-fade[data-more="true"] {
+  display: block;
+}
+
+/* Lead, sections, definition grids, bullet lists. */
+.k-help-lead {
+  margin: 0;
+  font-family: var(--k-font-text, "Inter", "Segoe UI", Roboto, Arial, sans-serif);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 450;
+  color: var(--k-text, #1A1C1E);
+  text-wrap: pretty;
+  hyphens: manual;
+}
+
+.k-help-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.k-help-h {
+  margin: 0;
+  font-family: var(--k-font-display, "Bricolage Grotesque", Georgia, "Times New Roman", serif);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--k-accent, #2F6FED);
+}
+
+.k-help-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+ol.k-help-list {
+  padding-left: 20px;
+  list-style: decimal;
+}
+
+ol.k-help-list .k-help-item {
+  display: list-item;
+}
+
+ul.k-help-list .k-help-item {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 0;
+}
+
+ul.k-help-list .k-help-item::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--k-accent, #2F6FED);
+}
+
+ul.k-help-list .k-help-item.k-help-defined {
+  grid-template-columns: minmax(88px, 28%) 1fr;
+  gap: 8px;
+}
+
+ul.k-help-list .k-help-item.k-help-defined::before {
+  display: none;
+}
+
+.k-help-item {
+  font-family: var(--k-font-text, "Inter", "Segoe UI", Roboto, Arial, sans-serif);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  color: var(--k-text-muted, #5A5C61);
+  text-wrap: pretty;
+  hyphens: manual;
+}
+
+.k-help-term {
+  font-weight: 600;
+  color: var(--k-text, #1A1C1E);
+}
+
+code.k-help-term {
+  font-family: var(--k-font-mono, ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.k-help-body code {
+  font-family: var(--k-font-mono, ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--k-text, #1A1C1E);
+  background: var(--k-bg-sunken, #F4F3EF);
+  border: 1px solid var(--k-border, #E2E0D8);
+  border-radius: 4px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+/* Good/watch callouts: 3 px left rule, tinted fill, status icon. */
+.k-help-good,
+.k-help-watch {
+  margin: -2px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--k-radius-control, 8px);
+  font-family: var(--k-font-text, "Inter", "Segoe UI", Roboto, Arial, sans-serif);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  color: var(--k-text, #1A1C1E);
+  text-wrap: pretty;
+  hyphens: manual;
+}
+
+.k-help-good {
+  border-left: 3px solid var(--k-success, #1E7E34);
+  background: color-mix(in srgb, var(--k-success, #1E7E34) 10%, transparent);
+}
+
+.k-help-watch {
+  border-left: 3px solid var(--k-warning, #B7791F);
+  background: color-mix(in srgb, var(--k-warning, #B7791F) 12%, transparent);
+}
+
+.k-help-callout-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+}
+
+.k-help-callout-icon circle,
+.k-help-callout-icon path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.k-help-good .k-help-callout-icon circle,
+.k-help-good .k-help-callout-icon path {
+  stroke: var(--k-success, #1E7E34);
+}
+
+.k-help-watch .k-help-callout-icon path {
+  stroke: var(--k-warning, #B7791F);
+}
+
+/* Key rows: 12 px mono chips with a 2 px bottom edge. */
+.k-help-keys {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--k-font-text, "Inter", "Segoe UI", Roboto, Arial, sans-serif);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--k-text, #1A1C1E);
+}
+
+.k-help-chips {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+
+.k-help-kbd {
+  font-family: var(--k-font-mono, ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  padding: 0 6px;
+  border: 1px solid var(--k-border-strong, #C9C7BE);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--k-bg-raised, var(--k-bg-elevated, #FFFFFF));
+  white-space: nowrap;
+}
+
+.k-help-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--k-font-text, "Inter", "Segoe UI", Roboto, Arial, sans-serif);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--k-accent, #2F6FED);
+  text-decoration: none;
+}
+
+.k-help-more:hover {
+  text-decoration: underline;
+}
+
+.k-help-external {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.k-help-external path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes k-help-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-help-btn svg {
+    transition: none;
+  }
+
+  .k-help-pop {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .k-help-pop {
+    border-color: ButtonBorder;
+    box-shadow: none;
+  }
+
+  .k-help-pop::after {
+    border-color: ButtonBorder;
+    background: Canvas;
+  }
+
+  .k-help-good,
+  .k-help-watch {
+    border-color: ButtonText;
+    background: none;
+  }
+
+  .k-help-kbd {
+    border-color: ButtonBorder;
+  }
+
+  .k-help-body::-webkit-scrollbar-thumb {
+    background: ButtonText;
+  }
+}

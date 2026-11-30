@@ -1,0 +1,3994 @@
+{
+  "capabilities": [
+    {
+      "capability": "capture_specimen",
+      "costAllocationMicros": {
+        "places": 500,
+        "records": 1500,
+        "workspace": 500
+      },
+      "envelopeMicros": 2500,
+      "module": "workspace",
+      "operations": [
+        "records.add_specimen",
+        "records.attach_photo",
+        "places.strip_exif_rules",
+        "places.sensitive_policy"
+      ]
+    },
+    {
+      "capability": "identify_specimen",
+      "costAllocationMicros": {
+        "keys": 1000,
+        "records": 1000,
+        "rules": 2000,
+        "runs": 4000,
+        "workspace": 1000
+      },
+      "envelopeMicros": 9000,
+      "module": "workspace",
+      "operations": [
+        "runs.start_run",
+        "runs.lane_decision",
+        "runs.record_call",
+        "rules.check",
+        "rules.admit_rank",
+        "keys.get_species",
+        "records.save_traits",
+        "settings.operator_flags",
+        "runs.cap_check"
+      ]
+    },
+    {
+      "capability": "resolve_tie",
+      "costAllocationMicros": {
+        "keys": 500,
+        "records": 500,
+        "rules": 1500,
+        "runs": 3000,
+        "workspace": 500
+      },
+      "envelopeMicros": 6000,
+      "module": "workspace",
+      "operations": [
+        "runs.lane_decision",
+        "runs.record_call",
+        "rules.verify_citation",
+        "rules.compose_plate",
+        "keys.get_species",
+        "records.save_traits",
+        "settings.operator_flags"
+      ]
+    },
+    {
+      "capability": "confirm_record",
+      "costAllocationMicros": {
+        "records": 1000,
+        "rules": 500,
+        "workspace": 500
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "records.confirm_species",
+        "rules.check"
+      ]
+    },
+    {
+      "capability": "browse_flora",
+      "costAllocationMicros": {
+        "keys": 1500,
+        "records": 300,
+        "workspace": 200
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "keys.search_taxa",
+        "keys.browse_tree",
+        "keys.get_species",
+        "records.list_records"
+      ]
+    },
+    {
+      "capability": "manage_records",
+      "costAllocationMicros": {
+        "records": 1500,
+        "workspace": 500
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "records.list_records",
+        "records.record_counts",
+        "records.reject_with_note"
+      ]
+    },
+    {
+      "capability": "collaborate_circle",
+      "costAllocationMicros": {
+        "circle": 1500,
+        "records": 300,
+        "workspace": 200
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "circle.invite_member",
+        "circle.post_comment",
+        "circle.suggest_species",
+        "circle.validate_record",
+        "circle.activity_timeline"
+      ]
+    },
+    {
+      "capability": "map_records",
+      "costAllocationMicros": {
+        "places": 1200,
+        "records": 500,
+        "workspace": 300
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "places.pins_for_view",
+        "places.cluster_pins",
+        "records.list_records"
+      ]
+    },
+    {
+      "capability": "manage_outing",
+      "costAllocationMicros": {
+        "records": 1500,
+        "workspace": 500
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "records.set_outing_sheet",
+        "records.outing_progress",
+        "records.derive_milestones"
+      ]
+    },
+    {
+      "capability": "export_records",
+      "costAllocationMicros": {
+        "keys": 500,
+        "places": 1000,
+        "records": 8000,
+        "workspace": 500
+      },
+      "envelopeMicros": 10000,
+      "module": "workspace",
+      "operations": [
+        "records.export_record_pack",
+        "records.export_darwin_core",
+        "places.coarse_point",
+        "keys.get_species"
+      ]
+    },
+    {
+      "capability": "share_card",
+      "costAllocationMicros": {
+        "records": 800,
+        "rules": 800,
+        "workspace": 400
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "rules.compose_plate",
+        "records.list_records"
+      ]
+    },
+    {
+      "capability": "manage_account",
+      "costAllocationMicros": {
+        "settings": 1500,
+        "workspace": 500
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "settings.get_settings",
+        "settings.set_settings",
+        "settings.set_caps"
+      ]
+    },
+    {
+      "capability": "delete_account",
+      "costAllocationMicros": {
+        "circle": 5000,
+        "places": 2000,
+        "records": 15000,
+        "runs": 3000,
+        "settings": 5000
+      },
+      "envelopeMicros": 30000,
+      "module": "workspace",
+      "operations": [
+        "settings.request_deletion",
+        "records.delete_records"
+      ]
+    },
+    {
+      "capability": "import_key",
+      "costAllocationMicros": {
+        "keys": 14000,
+        "workspace": 1000
+      },
+      "envelopeMicros": 15000,
+      "module": "workspace",
+      "operations": [
+        "keys.import_key",
+        "keys.list_packs"
+      ]
+    },
+    {
+      "capability": "download_pack",
+      "costAllocationMicros": {
+        "keys": 3000,
+        "places": 1000,
+        "workspace": 1000
+      },
+      "envelopeMicros": 5000,
+      "module": "workspace",
+      "operations": [
+        "keys.pack_download_plan",
+        "places.area_pack_plan"
+      ]
+    },
+    {
+      "capability": "operate_platform",
+      "costAllocationMicros": {
+        "runs": 1500,
+        "settings": 2000,
+        "workspace": 500
+      },
+      "envelopeMicros": 4000,
+      "module": "workspace",
+      "operations": [
+        "settings.set_operator_flag",
+        "settings.spend_summary",
+        "runs.list_runs",
+        "settings.operator_flags"
+      ]
+    },
+    {
+      "capability": "measure_proof",
+      "costAllocationMicros": {
+        "rules": 1000,
+        "runs": 6000,
+        "workspace": 500
+      },
+      "envelopeMicros": 7500,
+      "module": "workspace",
+      "operations": [
+        "runs.proof_report",
+        "runs.lane_compare"
+      ]
+    },
+    {
+      "capability": "sync_records",
+      "costAllocationMicros": {
+        "records": 4000,
+        "workspace": 1000
+      },
+      "envelopeMicros": 5000,
+      "module": "workspace",
+      "operations": [
+        "records.queue_pending_sync",
+        "records.sync_with_store"
+      ]
+    },
+    {
+      "capability": "field_readiness",
+      "costAllocationMicros": {
+        "keys": 1000,
+        "runs": 500,
+        "workspace": 500
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "keys.list_packs",
+        "runs.probe_capabilities"
+      ]
+    },
+    {
+      "capability": "start_day_log",
+      "costAllocationMicros": {
+        "records": 500,
+        "workspace": 500
+      },
+      "envelopeMicros": 1000,
+      "module": "workspace",
+      "operations": [
+        "records.create_day_log"
+      ]
+    },
+    {
+      "capability": "list_day_logs",
+      "costAllocationMicros": {
+        "records": 500,
+        "workspace": 500
+      },
+      "envelopeMicros": 1000,
+      "module": "workspace",
+      "operations": [
+        "records.list_day_logs"
+      ]
+    },
+    {
+      "capability": "read_record",
+      "costAllocationMicros": {
+        "circle": 500,
+        "records": 1000,
+        "workspace": 500
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "records.get_record",
+        "circle.activity_timeline"
+      ]
+    },
+    {
+      "capability": "read_species",
+      "costAllocationMicros": {
+        "keys": 1500,
+        "workspace": 500
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "keys.get_species",
+        "keys.reference_photos",
+        "keys.trait_diagram_data"
+      ]
+    },
+    {
+      "capability": "list_flora_packs",
+      "costAllocationMicros": {
+        "keys": 500,
+        "workspace": 500
+      },
+      "envelopeMicros": 1000,
+      "module": "workspace",
+      "operations": [
+        "keys.list_packs"
+      ]
+    },
+    {
+      "capability": "manage_circle",
+      "costAllocationMicros": {
+        "circle": 1500,
+        "workspace": 500
+      },
+      "envelopeMicros": 2000,
+      "module": "workspace",
+      "operations": [
+        "circle.invite_member",
+        "circle.accept_invitation",
+        "circle.remove_member",
+        "circle.share_scope"
+      ]
+    },
+    {
+      "capability": "compare_lanes",
+      "costAllocationMicros": {
+        "runs": 500,
+        "workspace": 500
+      },
+      "envelopeMicros": 1000,
+      "module": "workspace",
+      "operations": [
+        "runs.lane_compare"
+      ]
+    },
+    {
+      "capability": "compare_taxa",
+      "costAllocationMicros": {
+        "rules": 1000,
+        "workspace": 500
+      },
+      "envelopeMicros": 1500,
+      "module": "workspace",
+      "operations": [
+        "rules.compose_plate"
+      ]
+    }
+  ],
+  "justifications": {
+    "library:@fp/android-bridge": "EXTEND (additive): the web side of the native capabilities.",
+    "library:@fp/android-shell": "EXTEND (additive): the Android host and the new hybrid-inference capability.",
+    "library:@fp/hybrid-inference": "NEW-GENERIC (planned): Firebase AI Logic in the browser with lane modes, provenance and caps; owner decision of 2026-11-23 (P3).",
+    "library:three": "The phylogeny scene (SCN-01 to SCN-10); no platform module draws 3D scenes.",
+    "limit:checks:deps": "The verification module consumes every module by definition (end-to-end scenarios and the isolation suite).",
+    "limit:workspace:deps": "The composition module implements every capability by calling the domain contracts; eight domains are its reason to exist.",
+    "limit:workspace:ops": "workspace is the composition surface of the product: one operation for each screen capability of the web and Android surfaces; splitting the contract would only move the same calls between two modules.",
+    "module-size:android": "A host-only surface: the Android declaration and native capability wiring; native code lives in the shared Android packages.",
+    "module-size:circle": "Collaboration data with its own privacy and abuse rules; folding it into records would put third-party writes into the owner's records.",
+    "module-size:places": "Location privacy must be one place: no other module may hold or derive coordinates.",
+    "module-size:settings": "Caps, retention, deletion bookkeeping and operator flags change with operations and law, not with botany."
+  },
+  "modules": [
+    {
+      "aiRoles": [],
+      "budgetLoc": 0,
+      "configKeys": [],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-01"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "keys",
+          "needs": [
+            "N-02"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "rules",
+          "needs": [
+            "N-03"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "records",
+          "needs": [
+            "N-04"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "circle",
+          "needs": [
+            "N-05"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "runs",
+          "needs": [
+            "N-06"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "places",
+          "needs": [
+            "N-07"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "settings",
+          "needs": [
+            "N-08"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "workspace",
+          "needs": [
+            "N-09"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "web",
+          "needs": [
+            "N-10"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "android",
+          "needs": [
+            "N-11"
+          ],
+          "operations": []
+        }
+      ],
+      "entities": [],
+      "estimates": [],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "checks",
+      "kind": "verification",
+      "libraries": [],
+      "purpose": "Holds the end-to-end scenarios of herbarium.",
+      "rationale": "Reads every contract and holds no production logic.",
+      "reasons": []
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 1610,
+      "configKeys": [],
+      "consumes": [],
+      "entities": [],
+      "estimates": [
+        {
+          "kind": "entity",
+          "name": "rank_scale",
+          "size": "XS"
+        },
+        {
+          "kind": "entity",
+          "name": "organ_kinds",
+          "size": "XS"
+        },
+        {
+          "kind": "entity",
+          "name": "trait_value",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "lane_kinds",
+          "size": "XS"
+        },
+        {
+          "kind": "entity",
+          "name": "provenance_shape",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "specimen_shape",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "issue_shape",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "citation_shape",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "key_rule_shape",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "limits_table",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "error_reference",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "id_rules",
+          "size": "XS"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "vocab",
+      "kind": "foundation",
+      "libraries": [],
+      "purpose": "Shared schemas and pure validators: rank, organ, trait, lane, provenance, specimen and issue shapes, citation shape, limits.",
+      "rationale": "One vocabulary for every module; every export is used by two or more modules.",
+      "reasons": []
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 9490,
+      "configKeys": [
+        "pack_refresh_days"
+      ],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-12"
+          ],
+          "operations": []
+        }
+      ],
+      "entities": [
+        "key_pack",
+        "taxon",
+        "key_rule",
+        "reference_photo",
+        "licence_record"
+      ],
+      "estimates": [
+        {
+          "kind": "entity",
+          "name": "key_pack",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "taxon",
+          "size": "M"
+        },
+        {
+          "kind": "entity",
+          "name": "key_rule",
+          "size": "M"
+        },
+        {
+          "kind": "entity",
+          "name": "reference_photo",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "licence_record",
+          "size": "S"
+        },
+        {
+          "kind": "handler",
+          "name": "parse_key_table",
+          "size": "M"
+        },
+        {
+          "kind": "handler",
+          "name": "parse_pdf_page",
+          "size": "M"
+        },
+        {
+          "kind": "handler",
+          "name": "source_open_data_a",
+          "size": "L"
+        },
+        {
+          "kind": "handler",
+          "name": "source_open_data_b",
+          "size": "L"
+        },
+        {
+          "kind": "job",
+          "name": "refresh_pack",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "import_key",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "list_packs",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "search_taxa",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "get_species",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "browse_tree",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "pack_download_plan",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "nativity_and_status",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "trait_diagram_data",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "rule_sections",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "reference_photos",
+          "size": "S"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "keys",
+      "kind": "domain",
+      "libraries": [],
+      "purpose": "The reference library: key packs, taxa, key rules, licensed reference photographs, importer, search, offline pack plan.",
+      "rationale": "The reference library changes with its public sources and their terms, at a different rate from the product.",
+      "reasons": [
+        "owns-data",
+        "rate-of-change"
+      ]
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 7540,
+      "configKeys": [
+        "fit_gap_min"
+      ],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-13"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "keys",
+          "needs": [
+            "N-14"
+          ],
+          "operations": [
+            "get_species",
+            "browse_tree",
+            "rule_sections"
+          ]
+        }
+      ],
+      "entities": [],
+      "estimates": [
+        {
+          "kind": "handler",
+          "name": "rank_walk",
+          "size": "M"
+        },
+        {
+          "kind": "handler",
+          "name": "key_matching",
+          "size": "L"
+        },
+        {
+          "kind": "handler",
+          "name": "citation_text_match",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "check",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "admit_rank",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "verify_citation",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "compose_plate",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "trait_diff",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "next_separating_trait",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "explain_issue",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "trait_fit",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "suggestion_check",
+          "size": "M"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "rules",
+      "kind": "domain",
+      "libraries": [],
+      "purpose": "The taxonomy truth engine: check, rank-aware admission, citation verifier, comparison plate model.",
+      "rationale": "Pure rules that evolve with the science and are tested alone; no data of their own.",
+      "reasons": [
+        "rate-of-change",
+        "parallel-size"
+      ]
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 11680,
+      "configKeys": [],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-15"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "keys",
+          "needs": [
+            "N-16"
+          ],
+          "operations": [
+            "get_species"
+          ]
+        },
+        {
+          "events": [],
+          "module": "places",
+          "needs": [
+            "N-17"
+          ],
+          "operations": [
+            "coarse_point",
+            "sensitive_policy",
+            "strip_exif_rules"
+          ]
+        }
+      ],
+      "entities": [
+        "day_log",
+        "specimen",
+        "photo",
+        "trait_record",
+        "confirmation",
+        "outing_target",
+        "sync_item"
+      ],
+      "estimates": [
+        {
+          "kind": "entity",
+          "name": "day_log",
+          "size": "M"
+        },
+        {
+          "kind": "entity",
+          "name": "specimen",
+          "size": "M"
+        },
+        {
+          "kind": "entity",
+          "name": "photo",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "trait_record",
+          "size": "M"
+        },
+        {
+          "kind": "entity",
+          "name": "confirmation",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "outing_target",
+          "size": "S"
+        },
+        {
+          "kind": "handler",
+          "name": "store_adapter",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "create_day_log",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "list_day_logs",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "add_specimen",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "attach_photo",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "set_organ_tag",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "save_traits",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "confirm_species",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "reject_with_note",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "set_outing_sheet",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "outing_progress",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "derive_milestones",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "list_records",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "record_counts",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "export_record_pack",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "export_darwin_core",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "delete_records",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "queue_pending_sync",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "sync_with_store",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "get_record",
+          "size": "M"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "records",
+      "kind": "domain",
+      "libraries": [],
+      "purpose": "Day-logs, specimens, photos, trait records, confirmations, the outing sheet, milestones and standard-record export.",
+      "rationale": "The botanist's own records; standards for export change independently.",
+      "reasons": [
+        "owns-data",
+        "rate-of-change"
+      ]
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 7130,
+      "configKeys": [
+        "principal_name",
+        "principal_email",
+        "principal_role"
+      ],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-18"
+          ],
+          "operations": []
+        }
+      ],
+      "entities": [
+        "circle_member",
+        "invitation",
+        "comment",
+        "suggestion",
+        "validation",
+        "shared_record",
+        "joined_circle"
+      ],
+      "estimates": [
+        {
+          "kind": "entity",
+          "name": "circle_member",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "invitation",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "comment",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "suggestion",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "validation",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "invite_member",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "accept_invitation",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "remove_member",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "post_comment",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "remove_comment",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "suggest_species",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "validate_record",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "activity_timeline",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "share_scope",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "circle_count",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "shared_record",
+          "size": "M"
+        },
+        {
+          "kind": "entity",
+          "name": "joined_circle",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "remember_circle",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "list_circles",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "publish_record",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "withdraw_shared",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "list_shared",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "read_shared",
+          "size": "M"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "circle",
+      "kind": "domain",
+      "libraries": [],
+      "purpose": "The invitation-only outing circle: members, invitations, comments, suggestions and validations.",
+      "rationale": "Collaboration data with its own privacy rules and abuse handling.",
+      "reasons": [
+        "owns-data",
+        "rate-of-change"
+      ]
+    },
+    {
+      "aiRoles": [
+        "extractor@on_device",
+        "extractor@in_cloud",
+        "planner@on_device",
+        "planner@in_cloud",
+        "actor@on_device",
+        "actor@in_cloud",
+        "reasoner@on_device",
+        "reasoner@in_cloud",
+        "illustrator@on_device",
+        "illustrator@in_cloud",
+        "narrator@on_device",
+        "narrator@in_cloud",
+        "probe@on_device",
+        "probe@in_cloud"
+      ],
+      "budgetLoc": 7080,
+      "configKeys": [
+        "call_budget_per_run",
+        "cap_fallback"
+      ],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-20"
+          ],
+          "operations": []
+        }
+      ],
+      "entities": [
+        "agent_run",
+        "trace_event",
+        "cost_ledger",
+        "cap_counter"
+      ],
+      "estimates": [
+        {
+          "kind": "entity",
+          "name": "agent_run",
+          "size": "M"
+        },
+        {
+          "kind": "entity",
+          "name": "trace_event",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "cost_ledger",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "cap_counter",
+          "size": "S"
+        },
+        {
+          "kind": "handler",
+          "name": "inference_adapter",
+          "size": "L"
+        },
+        {
+          "kind": "handler",
+          "name": "stage_prompts",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "start_run",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "record_call",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "lane_decision",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "budget_check",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "cap_check",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "finish_run",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "list_runs",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "proof_report",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "lane_compare",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "probe_capabilities",
+          "size": "M"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "runs",
+      "kind": "domain",
+      "libraries": [
+        "@fp/hybrid-inference"
+      ],
+      "purpose": "Agent runs: lane policy, call budget, run trace, provenance and cost ledger, daily caps, measured-proof data.",
+      "rationale": "Owns every AI call record and spend, and isolates the lane policy and its budget from the domain.",
+      "reasons": [
+        "owns-data",
+        "isolates-cost"
+      ]
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 3450,
+      "configKeys": [
+        "coarse_cell_km"
+      ],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-21"
+          ],
+          "operations": []
+        }
+      ],
+      "entities": [
+        "area_pack",
+        "pin"
+      ],
+      "estimates": [
+        {
+          "kind": "entity",
+          "name": "area_pack",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "pin",
+          "size": "S"
+        },
+        {
+          "kind": "handler",
+          "name": "basemap_source",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "strip_exif_rules",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "coarse_point",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "pins_for_view",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "cluster_pins",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "area_pack_plan",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "sensitive_policy",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "place_specimen",
+          "size": "S"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "places",
+      "kind": "domain",
+      "libraries": [],
+      "purpose": "Location privacy and the map: coarse cells, sensitive handling, pins, outing-area packs.",
+      "rationale": "Location privacy rules and map sources change independently and must never leak coordinates.",
+      "reasons": [
+        "owns-data",
+        "rate-of-change"
+      ]
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 4030,
+      "configKeys": [
+        "daily_cloud_cap",
+        "rate_limit_per_minute",
+        "default_lane",
+        "forest_mode_default",
+        "retention_days",
+        "operator_cap_max",
+        "deletion_grace_days",
+        "cloud_call_micros"
+      ],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-22"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "runs",
+          "needs": [
+            "N-35"
+          ],
+          "operations": [
+            "list_runs"
+          ]
+        },
+        {
+          "events": [],
+          "module": "circle",
+          "needs": [
+            "N-36"
+          ],
+          "operations": [
+            "circle_count"
+          ]
+        }
+      ],
+      "entities": [
+        "setting",
+        "cap_policy",
+        "retention_policy",
+        "deletion_request",
+        "operator_flag"
+      ],
+      "estimates": [
+        {
+          "kind": "entity",
+          "name": "setting",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "cap_policy",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "retention_policy",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "deletion_request",
+          "size": "S"
+        },
+        {
+          "kind": "entity",
+          "name": "operator_flag",
+          "size": "S"
+        },
+        {
+          "kind": "job",
+          "name": "retention_sweep",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "get_settings",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "set_settings",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "set_caps",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "request_export",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "request_deletion",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "set_operator_flag",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "spend_summary",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "account_profile",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "operator_flags",
+          "size": "S"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "settings",
+      "kind": "domain",
+      "libraries": [],
+      "purpose": "Account-level settings, caps, retention, export and deletion bookkeeping, operator flags.",
+      "rationale": "Account settings, caps and operator flags change with operations and law, not with botany.",
+      "reasons": [
+        "owns-data",
+        "rate-of-change"
+      ]
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 19670,
+      "configKeys": [
+        "repair_rounds_max"
+      ],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-23"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "keys",
+          "needs": [
+            "N-24"
+          ],
+          "operations": [
+            "import_key",
+            "list_packs",
+            "search_taxa",
+            "get_species",
+            "browse_tree",
+            "pack_download_plan",
+            "nativity_and_status",
+            "trait_diagram_data",
+            "rule_sections",
+            "reference_photos"
+          ]
+        },
+        {
+          "events": [],
+          "module": "rules",
+          "needs": [
+            "N-25"
+          ],
+          "operations": [
+            "check",
+            "admit_rank",
+            "verify_citation",
+            "compose_plate",
+            "trait_diff",
+            "next_separating_trait",
+            "explain_issue",
+            "trait_fit",
+            "suggestion_check"
+          ]
+        },
+        {
+          "events": [],
+          "module": "records",
+          "needs": [
+            "N-26"
+          ],
+          "operations": [
+            "create_day_log",
+            "list_day_logs",
+            "add_specimen",
+            "attach_photo",
+            "set_organ_tag",
+            "save_traits",
+            "confirm_species",
+            "reject_with_note",
+            "set_outing_sheet",
+            "outing_progress",
+            "derive_milestones",
+            "list_records",
+            "record_counts",
+            "export_record_pack",
+            "export_darwin_core",
+            "delete_records",
+            "queue_pending_sync",
+            "sync_with_store",
+            "get_record"
+          ]
+        },
+        {
+          "events": [],
+          "module": "circle",
+          "needs": [
+            "N-27"
+          ],
+          "operations": [
+            "invite_member",
+            "accept_invitation",
+            "remove_member",
+            "post_comment",
+            "remove_comment",
+            "suggest_species",
+            "validate_record",
+            "activity_timeline",
+            "share_scope",
+            "circle_count",
+            "publish_record",
+            "withdraw_shared",
+            "list_shared",
+            "read_shared",
+            "remember_circle",
+            "list_circles"
+          ]
+        },
+        {
+          "events": [],
+          "module": "runs",
+          "needs": [
+            "N-28"
+          ],
+          "operations": [
+            "start_run",
+            "record_call",
+            "lane_decision",
+            "budget_check",
+            "cap_check",
+            "finish_run",
+            "list_runs",
+            "proof_report",
+            "lane_compare",
+            "probe_capabilities"
+          ]
+        },
+        {
+          "events": [],
+          "module": "places",
+          "needs": [
+            "N-29"
+          ],
+          "operations": [
+            "strip_exif_rules",
+            "coarse_point",
+            "pins_for_view",
+            "cluster_pins",
+            "area_pack_plan",
+            "sensitive_policy",
+            "place_specimen"
+          ]
+        },
+        {
+          "events": [],
+          "module": "settings",
+          "needs": [
+            "N-30"
+          ],
+          "operations": [
+            "get_settings",
+            "set_settings",
+            "set_caps",
+            "request_export",
+            "request_deletion",
+            "set_operator_flag",
+            "spend_summary",
+            "account_profile",
+            "operator_flags"
+          ]
+        }
+      ],
+      "entities": [],
+      "estimates": [
+        {
+          "kind": "handler",
+          "name": "compensation",
+          "size": "L"
+        },
+        {
+          "kind": "handler",
+          "name": "escalation_policy",
+          "size": "L"
+        },
+        {
+          "kind": "handler",
+          "name": "sensitive_guard",
+          "size": "M"
+        },
+        {
+          "kind": "handler",
+          "name": "degraded_states",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "capture_specimen",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "identify_specimen",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "resolve_tie",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "confirm_record",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "browse_flora",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "manage_records",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "collaborate_circle",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "map_records",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "manage_outing",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "export_records",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "share_card",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "manage_account",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "delete_account",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "import_key",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "download_pack",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "operate_platform",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "measure_proof",
+          "size": "L"
+        },
+        {
+          "kind": "operation",
+          "name": "sync_records",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "field_readiness",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "home_model",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "start_day_log",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "list_day_logs",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "read_record",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "read_species",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "list_flora_packs",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "manage_circle",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "compare_lanes",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "compare_taxa",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "reject_record",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "share_record",
+          "size": "M"
+        },
+        {
+          "kind": "operation",
+          "name": "withdraw_sharing",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "list_shared",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "read_shared_record",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "remember_circle",
+          "size": "S"
+        },
+        {
+          "kind": "operation",
+          "name": "list_circles",
+          "size": "S"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "workspace",
+      "kind": "composition",
+      "libraries": [],
+      "purpose": "Implements the product's capabilities by calling the domain contracts; workflows and compensation.",
+      "rationale": "The workflows (identify, escalate, confirm, share, delete) and their compensation live apart from every domain.",
+      "reasons": [
+        "rate-of-change",
+        "parallel-size"
+      ]
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 17020,
+      "configKeys": [],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-31"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "workspace",
+          "needs": [
+            "N-32"
+          ],
+          "operations": [
+            "capture_specimen",
+            "identify_specimen",
+            "resolve_tie",
+            "confirm_record",
+            "reject_record",
+            "browse_flora",
+            "manage_records",
+            "collaborate_circle",
+            "map_records",
+            "manage_outing",
+            "export_records",
+            "share_card",
+            "manage_account",
+            "delete_account",
+            "import_key",
+            "download_pack",
+            "operate_platform",
+            "measure_proof",
+            "sync_records",
+            "field_readiness",
+            "home_model",
+            "start_day_log",
+            "list_day_logs",
+            "read_record",
+            "read_species",
+            "list_flora_packs",
+            "manage_circle",
+            "compare_lanes",
+            "compare_taxa",
+            "share_record",
+            "withdraw_sharing",
+            "list_shared",
+            "read_shared_record",
+            "remember_circle",
+            "list_circles"
+          ]
+        }
+      ],
+      "entities": [],
+      "estimates": [
+        {
+          "kind": "route",
+          "name": "capture",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "results",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "records_list",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "record_detail",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "flora_browser",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "species_page",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "map",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "circle",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "outing_sheet",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "settings",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "ready_for_field",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "onboarding",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "phylogeny_scene",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "plate_view",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "lane_compare",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "operator_console",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "guide",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "dashboard_home",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "install_shell",
+          "size": "L"
+        },
+        {
+          "kind": "route",
+          "name": "key_import",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "share_cards",
+          "size": "M"
+        },
+        {
+          "kind": "route",
+          "name": "account_deletion",
+          "size": "M"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "web",
+      "kind": "surface",
+      "libraries": [
+        "three"
+      ],
+      "purpose": "The web app: routes, view models, the installable offline shell, the phylogeny scene, the operator console.",
+      "rationale": "Screens and the offline shell change faster than any domain and are the largest part of the product.",
+      "reasons": [
+        "rate-of-change",
+        "parallel-size"
+      ]
+    },
+    {
+      "aiRoles": [],
+      "budgetLoc": 1790,
+      "configKeys": [],
+      "consumes": [
+        {
+          "events": [],
+          "module": "vocab",
+          "needs": [
+            "N-33"
+          ],
+          "operations": []
+        },
+        {
+          "events": [],
+          "module": "workspace",
+          "needs": [
+            "N-34"
+          ],
+          "operations": [
+            "capture_specimen",
+            "confirm_record",
+            "export_records",
+            "share_card",
+            "sync_records",
+            "field_readiness",
+            "start_day_log",
+            "list_day_logs",
+            "read_record",
+            "compare_taxa"
+          ]
+        }
+      ],
+      "entities": [],
+      "estimates": [
+        {
+          "kind": "handler",
+          "name": "declaration",
+          "size": "M"
+        },
+        {
+          "kind": "handler",
+          "name": "capability_capture",
+          "size": "S"
+        },
+        {
+          "kind": "handler",
+          "name": "capability_offline_sync",
+          "size": "S"
+        },
+        {
+          "kind": "handler",
+          "name": "capability_deep_link",
+          "size": "S"
+        },
+        {
+          "kind": "handler",
+          "name": "capability_share_out",
+          "size": "S"
+        },
+        {
+          "kind": "handler",
+          "name": "hybrid_inference_bridge",
+          "size": "M"
+        },
+        {
+          "kind": "handler",
+          "name": "listing_data",
+          "size": "S"
+        }
+      ],
+      "eventsProduced": [],
+      "extractable": false,
+      "id": "android",
+      "kind": "surface",
+      "libraries": [
+        "@fp/android-shell",
+        "@fp/android-bridge"
+      ],
+      "purpose": "The Android declaration, native capability wiring and listing data.",
+      "rationale": "Native hosting and listing data change with the store and the platform, and keep native work out of the web surface.",
+      "reasons": [
+        "rate-of-change",
+        "isolates-cost"
+      ]
+    }
+  ],
+  "needs": [
+    {
+      "consumer": "checks",
+      "id": "N-01",
+      "requirement": "CORE-30",
+      "statement": "checks needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-02",
+      "requirement": "CORE-30",
+      "statement": "checks needs key rules, taxa and reference photographs from keys through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-03",
+      "requirement": "CORE-30",
+      "statement": "checks needs the truth engine verdicts from rules through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-04",
+      "requirement": "CORE-30",
+      "statement": "checks needs specimen and day-log records from records through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-05",
+      "requirement": "CORE-30",
+      "statement": "checks needs circle activity from circle through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-06",
+      "requirement": "CORE-30",
+      "statement": "checks needs run, lane and ledger records from runs through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-07",
+      "requirement": "CORE-30",
+      "statement": "checks needs coarse points and pins from places through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-08",
+      "requirement": "CORE-30",
+      "statement": "checks needs settings, caps and flags from settings through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-09",
+      "requirement": "CORE-30",
+      "statement": "checks needs the product operations from workspace through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-10",
+      "requirement": "CORE-30",
+      "statement": "checks needs the screens from web through its contract."
+    },
+    {
+      "consumer": "checks",
+      "id": "N-11",
+      "requirement": "CORE-30",
+      "statement": "checks needs the Android host from android through its contract."
+    },
+    {
+      "consumer": "keys",
+      "id": "N-12",
+      "requirement": "CORE-27",
+      "statement": "keys needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "rules",
+      "id": "N-13",
+      "requirement": "CORE-05",
+      "statement": "rules needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "rules",
+      "id": "N-14",
+      "requirement": "CORE-05",
+      "statement": "rules needs key rules, taxa and reference photographs from keys through its contract."
+    },
+    {
+      "consumer": "records",
+      "id": "N-15",
+      "requirement": "CORE-01",
+      "statement": "records needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "records",
+      "id": "N-16",
+      "requirement": "CORE-01",
+      "statement": "records needs key rules, taxa and reference photographs from keys through its contract."
+    },
+    {
+      "consumer": "records",
+      "id": "N-17",
+      "requirement": "CORE-01",
+      "statement": "records needs coarse points and pins from places through its contract."
+    },
+    {
+      "consumer": "circle",
+      "id": "N-18",
+      "requirement": "CORE-40",
+      "statement": "circle needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "runs",
+      "id": "N-20",
+      "requirement": "CORE-14",
+      "statement": "runs needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "places",
+      "id": "N-21",
+      "requirement": "CORE-39",
+      "statement": "places needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "settings",
+      "id": "N-22",
+      "requirement": "CORE-22",
+      "statement": "settings needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "workspace",
+      "id": "N-23",
+      "requirement": "CORE-07",
+      "statement": "workspace needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "workspace",
+      "id": "N-24",
+      "requirement": "CORE-07",
+      "statement": "workspace needs key rules, taxa and reference photographs from keys through its contract."
+    },
+    {
+      "consumer": "workspace",
+      "id": "N-25",
+      "requirement": "CORE-07",
+      "statement": "workspace needs the truth engine verdicts from rules through its contract."
+    },
+    {
+      "consumer": "workspace",
+      "id": "N-26",
+      "requirement": "CORE-07",
+      "statement": "workspace needs specimen and day-log records from records through its contract."
+    },
+    {
+      "consumer": "workspace",
+      "id": "N-27",
+      "requirement": "CORE-07",
+      "statement": "workspace needs circle activity from circle through its contract."
+    },
+    {
+      "consumer": "workspace",
+      "id": "N-28",
+      "requirement": "CORE-07",
+      "statement": "workspace needs run, lane and ledger records from runs through its contract."
+    },
+    {
+      "consumer": "workspace",
+      "id": "N-29",
+      "requirement": "CORE-07",
+      "statement": "workspace needs coarse points and pins from places through its contract."
+    },
+    {
+      "consumer": "workspace",
+      "id": "N-30",
+      "requirement": "CORE-07",
+      "statement": "workspace needs settings, caps and flags from settings through its contract."
+    },
+    {
+      "consumer": "web",
+      "id": "N-31",
+      "requirement": "CORE-34",
+      "statement": "web needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "web",
+      "id": "N-32",
+      "requirement": "CORE-34",
+      "statement": "web needs the product operations from workspace through its contract."
+    },
+    {
+      "consumer": "android",
+      "id": "N-33",
+      "requirement": "CORE-32",
+      "statement": "android needs the shared vocabulary from vocab through its contract."
+    },
+    {
+      "consumer": "android",
+      "id": "N-34",
+      "requirement": "CORE-32",
+      "statement": "android needs the product operations from workspace through its contract."
+    },
+    {
+      "consumer": "settings",
+      "id": "N-35",
+      "requirement": "CORE-23",
+      "statement": "settings needs the recorded runs from runs through its contract."
+    },
+    {
+      "consumer": "settings",
+      "id": "N-36",
+      "requirement": "CORE-22",
+      "statement": "settings needs the count of shared day-logs from circle through its contract."
+    }
+  ],
+  "platformMapping": [
+    {
+      "delta": "day-log and specimen records",
+      "platform": "@fp/data, @fp/sync",
+      "requirement": "CORE-01"
+    },
+    {
+      "delta": "capture and EXIF stripping",
+      "platform": "@fp/android-bridge capture",
+      "requirement": "CORE-02"
+    },
+    {
+      "delta": "key import and licence records",
+      "platform": "none",
+      "requirement": "CORE-03"
+    },
+    {
+      "delta": "on-device trait extraction",
+      "platform": "@fp/hybrid-inference (new)",
+      "requirement": "CORE-04"
+    },
+    {
+      "delta": "the truth engine",
+      "platform": "none",
+      "requirement": "CORE-05"
+    },
+    {
+      "delta": "bounded repair",
+      "platform": "none",
+      "requirement": "CORE-06"
+    },
+    {
+      "delta": "verification-driven escalation",
+      "platform": "@fp/hybrid-inference (new)",
+      "requirement": "CORE-07"
+    },
+    {
+      "delta": "the comparison plate",
+      "platform": "none",
+      "requirement": "CORE-08"
+    },
+    {
+      "delta": "the field note",
+      "platform": "@fp/hybrid-inference (new)",
+      "requirement": "CORE-09"
+    },
+    {
+      "delta": "confirmation checkpoint",
+      "platform": "none",
+      "requirement": "CORE-10"
+    },
+    {
+      "delta": "lane control",
+      "platform": "@fp/hybrid-inference (new)",
+      "requirement": "CORE-11"
+    },
+    {
+      "delta": "lane probe",
+      "platform": "@fp/hybrid-inference (new)",
+      "requirement": "CORE-12"
+    },
+    {
+      "delta": "provenance on every record",
+      "platform": "none",
+      "requirement": "CORE-13"
+    },
+    {
+      "delta": "feed and run trace",
+      "platform": "@fp/observability",
+      "requirement": "CORE-14"
+    },
+    {
+      "delta": "cost panel",
+      "platform": "@fp/observability",
+      "requirement": "CORE-15"
+    },
+    {
+      "delta": "the phylogeny scene",
+      "platform": "@fp/ui",
+      "requirement": "CORE-16"
+    },
+    {
+      "delta": "lane compare and measured proof",
+      "platform": "none",
+      "requirement": "CORE-17"
+    },
+    {
+      "delta": "record pack and standard export",
+      "platform": "none",
+      "requirement": "CORE-18"
+    },
+    {
+      "delta": "offline store and sync",
+      "platform": "@fp/sync",
+      "requirement": "CORE-19"
+    },
+    {
+      "delta": "the platform sign-in and the Firebase identity mint",
+      "platform": "@fp/login, @fp/product-shell, @fp/identity",
+      "requirement": "CORE-20"
+    },
+    {
+      "delta": "named degraded states",
+      "platform": "none",
+      "requirement": "CORE-21"
+    },
+    {
+      "delta": "settings and caps",
+      "platform": "none",
+      "requirement": "CORE-22"
+    },
+    {
+      "delta": "operator console",
+      "platform": "@fp/admin",
+      "requirement": "CORE-23"
+    },
+    {
+      "delta": "sales site",
+      "platform": "@fp/sections",
+      "requirement": "CORE-24"
+    },
+    {
+      "delta": "submission artifacts",
+      "platform": "the exporter (new generic tool)",
+      "requirement": "CORE-25"
+    },
+    {
+      "delta": "installable offline shell",
+      "platform": "none",
+      "requirement": "CORE-26"
+    },
+    {
+      "delta": "reference library of real keys",
+      "platform": "none",
+      "requirement": "CORE-27"
+    },
+    {
+      "delta": "the sensitive lane",
+      "platform": "none",
+      "requirement": "CORE-28"
+    },
+    {
+      "delta": "standard vocabulary and records",
+      "platform": "none",
+      "requirement": "CORE-29"
+    },
+    {
+      "delta": "time to first value",
+      "platform": "none",
+      "requirement": "CORE-30"
+    },
+    {
+      "delta": "evidence of need",
+      "platform": "none",
+      "requirement": "CORE-31"
+    },
+    {
+      "delta": "the Android app",
+      "platform": "@fp/android-shell (extend)",
+      "requirement": "CORE-32"
+    },
+    {
+      "delta": "agent skills in the build",
+      "platform": "none",
+      "requirement": "CORE-33"
+    },
+    {
+      "delta": "the capture screen",
+      "platform": "@fp/android-bridge capture",
+      "requirement": "CORE-34"
+    },
+    {
+      "delta": "rank-aware results",
+      "platform": "none",
+      "requirement": "CORE-35"
+    },
+    {
+      "delta": "the records list",
+      "platform": "none",
+      "requirement": "CORE-36"
+    },
+    {
+      "delta": "record detail and activity",
+      "platform": "none",
+      "requirement": "CORE-37"
+    },
+    {
+      "delta": "flora browser and species page",
+      "platform": "none",
+      "requirement": "CORE-38"
+    },
+    {
+      "delta": "the map of records",
+      "platform": "none",
+      "requirement": "CORE-39"
+    },
+    {
+      "delta": "the outing circle",
+      "platform": "@fp/notify",
+      "requirement": "CORE-40"
+    },
+    {
+      "delta": "outing sheet and milestones",
+      "platform": "none",
+      "requirement": "CORE-41"
+    },
+    {
+      "delta": "share-out cards",
+      "platform": "@fp/android-bridge share-out",
+      "requirement": "CORE-42"
+    },
+    {
+      "delta": "key packs and offline areas",
+      "platform": "none",
+      "requirement": "CORE-43"
+    },
+    {
+      "delta": "store listing set",
+      "platform": "none",
+      "requirement": "CORE-44"
+    }
+  ],
+  "product": "herbarium",
+  "productBudgetLoc": 90490,
+  "requirements": [
+    {
+      "id": "CORE-01",
+      "modules": [
+        "records",
+        "workspace",
+        "web"
+      ],
+      "scenarios": [
+        "S-01"
+      ]
+    },
+    {
+      "id": "CORE-02",
+      "modules": [
+        "records",
+        "places",
+        "web",
+        "android"
+      ],
+      "scenarios": [
+        "S-01"
+      ]
+    },
+    {
+      "id": "CORE-03",
+      "modules": [
+        "keys",
+        "workspace",
+        "web"
+      ],
+      "scenarios": [
+        "S-08"
+      ]
+    },
+    {
+      "id": "CORE-04",
+      "modules": [
+        "runs",
+        "workspace",
+        "web",
+        "android",
+        "records"
+      ],
+      "scenarios": [
+        "S-01"
+      ]
+    },
+    {
+      "id": "CORE-05",
+      "modules": [
+        "rules",
+        "workspace"
+      ],
+      "scenarios": [
+        "S-01",
+        "S-02"
+      ]
+    },
+    {
+      "id": "CORE-06",
+      "modules": [
+        "runs",
+        "rules",
+        "workspace"
+      ],
+      "scenarios": [
+        "S-02"
+      ]
+    },
+    {
+      "id": "CORE-07",
+      "modules": [
+        "runs",
+        "rules",
+        "workspace"
+      ],
+      "scenarios": [
+        "S-02"
+      ]
+    },
+    {
+      "id": "CORE-08",
+      "modules": [
+        "rules",
+        "web"
+      ],
+      "scenarios": [
+        "S-02",
+        "S-04"
+      ]
+    },
+    {
+      "id": "CORE-09",
+      "modules": [
+        "runs",
+        "workspace",
+        "web"
+      ],
+      "scenarios": [
+        "S-02"
+      ]
+    },
+    {
+      "id": "CORE-10",
+      "modules": [
+        "records",
+        "workspace",
+        "web"
+      ],
+      "scenarios": [
+        "S-01"
+      ]
+    },
+    {
+      "id": "CORE-11",
+      "modules": [
+        "runs",
+        "settings",
+        "workspace",
+        "web"
+      ],
+      "scenarios": [
+        "S-03"
+      ]
+    },
+    {
+      "id": "CORE-12",
+      "modules": [
+        "runs",
+        "workspace",
+        "web"
+      ],
+      "scenarios": [
+        "S-11"
+      ]
+    },
+    {
+      "id": "CORE-13",
+      "modules": [
+        "runs",
+        "records",
+        "vocab"
+      ],
+      "scenarios": [
+        "S-01"
+      ]
+    },
+    {
+      "id": "CORE-14",
+      "modules": [
+        "runs",
+        "web"
+      ],
+      "scenarios": [
+        "S-10"
+      ]
+    },
+    {
+      "id": "CORE-15",
+      "modules": [
+        "runs",
+        "settings",
+        "web"
+      ],
+      "scenarios": [
+        "S-10"
+      ]
+    },
+    {
+      "id": "CORE-16",
+      "modules": [
+        "web",
+        "records"
+      ],
+      "scenarios": [
+        "S-01"
+      ]
+    },
+    {
+      "id": "CORE-17",
+      "modules": [
+        "runs",
+        "web"
+      ],
+      "scenarios": [
+        "S-10"
+      ]
+    },
+    {
+      "id": "CORE-18",
+      "modules": [
+        "records",
+        "places",
+        "workspace",
+        "web"
+      ],
+      "scenarios": [
+        "S-07"
+      ]
+    },
+    {
+      "id": "CORE-19",
+      "modules": [
+        "records",
+        "workspace",
+        "web"
+      ],
+      "scenarios": [
+        "S-07"
+      ]
+    },
+    {
+      "id": "CORE-20",
+      "modules": [
+        "web"
+      ],
+      "scenarios": [
+        "S-13"
+      ]
+    },
+    {
+      "id": "CORE-21",
+      "modules": [
+        "workspace",
+        "web",
+        "settings"
+      ],
+      "scenarios": [
+        "S-10"
+      ]
+    },
+    {
+      "id": "CORE-22",
+      "modules": [
+        "settings",
+        "web",
+        "circle",
+        "workspace"
+      ],
+      "scenarios": [
+        "S-09"
+      ]
+    },
+    {
+      "id": "CORE-23",
+      "modules": [
+        "settings",
+        "runs",
+        "web"
+      ],
+      "scenarios": [
+        "S-10"
+      ]
+    },
+    {
+      "id": "CORE-24",
+      "modules": [
+        "web"
+      ],
+      "scenarios": [
+        "S-13"
+      ]
+    },
+    {
+      "id": "CORE-25",
+      "modules": [
+        "web"
+      ],
+      "scenarios": [
+        "S-13"
+      ]
+    },
+    {
+      "id": "CORE-26",
+      "modules": [
+        "web",
+        "keys",
+        "runs"
+      ],
+      "scenarios": [
+        "S-11"
+      ]
+    },
+    {
+      "id": "CORE-27",
+      "modules": [
+        "keys",
+        "web"
+      ],
+      "scenarios": [
+        "S-08",
+        "S-04"
+      ]
+    },
+    {
+      "id": "CORE-28",
+      "modules": [
+        "places",
+        "runs",
+        "workspace",
+        "web",
+        "circle"
+      ],
+      "scenarios": [
+        "S-03"
+      ]
+    },
+    {
+      "id": "CORE-29",
+      "modules": [
+        "records",
+        "vocab"
+      ],
+      "scenarios": [
+        "S-07"
+      ]
+    },
+    {
+      "id": "CORE-30",
+      "modules": [
+        "web",
+        "checks"
+      ],
+      "scenarios": [
+        "S-13"
+      ]
+    },
+    {
+      "id": "CORE-31",
+      "modules": [
+        "web"
+      ],
+      "scenarios": [
+        "S-13"
+      ]
+    },
+    {
+      "id": "CORE-32",
+      "modules": [
+        "android",
+        "web"
+      ],
+      "scenarios": [
+        "S-12"
+      ]
+    },
+    {
+      "id": "CORE-33",
+      "modules": [
+        "web"
+      ],
+      "scenarios": [
+        "S-13"
+      ]
+    },
+    {
+      "id": "CORE-34",
+      "modules": [
+        "web",
+        "android",
+        "records"
+      ],
+      "scenarios": [
+        "S-01",
+        "S-12"
+      ]
+    },
+    {
+      "id": "CORE-35",
+      "modules": [
+        "rules",
+        "keys",
+        "web"
+      ],
+      "scenarios": [
+        "S-01",
+        "S-02"
+      ]
+    },
+    {
+      "id": "CORE-36",
+      "modules": [
+        "records",
+        "web"
+      ],
+      "scenarios": [
+        "S-05"
+      ]
+    },
+    {
+      "id": "CORE-37",
+      "modules": [
+        "circle",
+        "records",
+        "web",
+        "workspace"
+      ],
+      "scenarios": [
+        "S-05"
+      ]
+    },
+    {
+      "id": "CORE-38",
+      "modules": [
+        "keys",
+        "web"
+      ],
+      "scenarios": [
+        "S-04"
+      ]
+    },
+    {
+      "id": "CORE-39",
+      "modules": [
+        "places",
+        "web"
+      ],
+      "scenarios": [
+        "S-06"
+      ]
+    },
+    {
+      "id": "CORE-40",
+      "modules": [
+        "circle",
+        "records",
+        "web",
+        "workspace"
+      ],
+      "scenarios": [
+        "S-05"
+      ]
+    },
+    {
+      "id": "CORE-41",
+      "modules": [
+        "records",
+        "web"
+      ],
+      "scenarios": [
+        "S-06"
+      ]
+    },
+    {
+      "id": "CORE-42",
+      "modules": [
+        "rules",
+        "records",
+        "web",
+        "android"
+      ],
+      "scenarios": [
+        "S-04"
+      ]
+    },
+    {
+      "id": "CORE-43",
+      "modules": [
+        "keys",
+        "places",
+        "web"
+      ],
+      "scenarios": [
+        "S-11"
+      ]
+    },
+    {
+      "id": "CORE-44",
+      "modules": [
+        "android",
+        "web"
+      ],
+      "scenarios": [
+        "S-13"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "capabilities": [
+        "capture_specimen",
+        "identify_specimen",
+        "confirm_record",
+        "start_day_log"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "rules",
+          "vocab"
+        ],
+        [
+          "rules",
+          "keys"
+        ],
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "records",
+          "keys"
+        ],
+        [
+          "records",
+          "places"
+        ],
+        [
+          "runs",
+          "vocab"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "rules"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "runs"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-01",
+      "summary": "A first specimen offline: capture, extract, verify, confirm (UC-03, UC-05)."
+    },
+    {
+      "capabilities": [
+        "identify_specimen",
+        "resolve_tie"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "rules",
+          "vocab"
+        ],
+        [
+          "rules",
+          "keys"
+        ],
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "runs",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "rules"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "runs"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-02",
+      "summary": "A tie is repaired, queued offline, then escalated with a plate (UC-04)."
+    },
+    {
+      "capabilities": [
+        "capture_specimen",
+        "identify_specimen",
+        "compare_taxa",
+        "list_day_logs",
+        "list_flora_packs",
+        "manage_circle",
+        "read_record",
+        "read_species",
+        "start_day_log"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "rules",
+          "vocab"
+        ],
+        [
+          "rules",
+          "keys"
+        ],
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "records",
+          "places"
+        ],
+        [
+          "runs",
+          "vocab"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "rules"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "runs"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ],
+        [
+          "workspace",
+          "circle"
+        ],
+        [
+          "circle",
+          "vocab"
+        ]
+      ],
+      "failurePath": true,
+      "id": "S-03",
+      "summary": "A sensitive specimen stays on the device and is not escalated (UC-09)."
+    },
+    {
+      "capabilities": [
+        "browse_flora",
+        "share_card",
+        "read_species",
+        "compare_taxa"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "rules",
+          "vocab"
+        ],
+        [
+          "rules",
+          "keys"
+        ],
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "rules"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-04",
+      "summary": "The flora browser, a species page and a comparison (UC-14)."
+    },
+    {
+      "capabilities": [
+        "collaborate_circle",
+        "manage_records",
+        "manage_circle",
+        "read_record"
+      ],
+      "edges": [
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "circle",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "circle"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-05",
+      "summary": "The circle: invite, suggest, validate (UC-15)."
+    },
+    {
+      "capabilities": [
+        "manage_outing",
+        "map_records",
+        "list_day_logs"
+      ],
+      "edges": [
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "records",
+          "places"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-06",
+      "summary": "The outing sheet and the map of the day (UC-16)."
+    },
+    {
+      "capabilities": [
+        "export_records",
+        "sync_records"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "records",
+          "keys"
+        ],
+        [
+          "records",
+          "places"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-07",
+      "summary": "Export a day and open it on another device (UC-07)."
+    },
+    {
+      "capabilities": [
+        "import_key",
+        "download_pack",
+        "list_flora_packs"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-08",
+      "summary": "Import a key page and see its attribution (UC-02)."
+    },
+    {
+      "capabilities": [
+        "delete_account",
+        "manage_account"
+      ],
+      "edges": [
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "circle",
+          "vocab"
+        ],
+        [
+          "runs",
+          "vocab"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "settings",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "settings"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ],
+        [
+          "settings",
+          "circle"
+        ]
+      ],
+      "failurePath": true,
+      "id": "S-09",
+      "summary": "Delete the account: every module removes its data (data rights)."
+    },
+    {
+      "capabilities": [
+        "operate_platform",
+        "measure_proof",
+        "compare_lanes"
+      ],
+      "edges": [
+        [
+          "rules",
+          "vocab"
+        ],
+        [
+          "runs",
+          "vocab"
+        ],
+        [
+          "settings",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "runs"
+        ],
+        [
+          "workspace",
+          "settings"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ],
+        [
+          "circle",
+          "vocab"
+        ],
+        [
+          "settings",
+          "runs"
+        ]
+      ],
+      "failurePath": true,
+      "id": "S-10",
+      "summary": "The operator reads spend and pauses the cloud lane (UC-08)."
+    },
+    {
+      "capabilities": [
+        "field_readiness",
+        "download_pack"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "runs",
+          "vocab"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "runs"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-11",
+      "summary": "Ready for the field: packs, model and shell (UC-11)."
+    },
+    {
+      "capabilities": [
+        "capture_specimen",
+        "sync_records"
+      ],
+      "edges": [
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "records",
+          "places"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ],
+        [
+          "android",
+          "vocab"
+        ],
+        [
+          "android",
+          "workspace"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-12",
+      "summary": "Android: capture offline, sync once, same record on the web (UC-10)."
+    },
+    {
+      "capabilities": [
+        "browse_flora",
+        "capture_specimen",
+        "identify_specimen",
+        "confirm_record",
+        "manage_outing"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "rules",
+          "vocab"
+        ],
+        [
+          "rules",
+          "keys"
+        ],
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "records",
+          "keys"
+        ],
+        [
+          "records",
+          "places"
+        ],
+        [
+          "circle",
+          "vocab"
+        ],
+        [
+          "runs",
+          "vocab"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "settings",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "rules"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "runs"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "workspace",
+          "settings"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ],
+        [
+          "android",
+          "vocab"
+        ],
+        [
+          "android",
+          "workspace"
+        ],
+        [
+          "checks",
+          "vocab"
+        ],
+        [
+          "checks",
+          "keys"
+        ],
+        [
+          "checks",
+          "rules"
+        ],
+        [
+          "checks",
+          "records"
+        ],
+        [
+          "checks",
+          "circle"
+        ],
+        [
+          "checks",
+          "runs"
+        ],
+        [
+          "checks",
+          "places"
+        ],
+        [
+          "checks",
+          "settings"
+        ],
+        [
+          "checks",
+          "workspace"
+        ],
+        [
+          "checks",
+          "web"
+        ],
+        [
+          "checks",
+          "android"
+        ]
+      ],
+      "failurePath": false,
+      "id": "S-13",
+      "summary": "A new user's first verified record in three minutes (UC-01, UC-12, UC-13)."
+    },
+    {
+      "capabilities": [
+        "resolve_tie",
+        "sync_records",
+        "import_key",
+        "download_pack",
+        "field_readiness",
+        "export_records",
+        "share_card",
+        "confirm_record",
+        "browse_flora",
+        "manage_outing",
+        "manage_records",
+        "map_records",
+        "collaborate_circle"
+      ],
+      "edges": [
+        [
+          "keys",
+          "vocab"
+        ],
+        [
+          "rules",
+          "vocab"
+        ],
+        [
+          "rules",
+          "keys"
+        ],
+        [
+          "records",
+          "vocab"
+        ],
+        [
+          "records",
+          "keys"
+        ],
+        [
+          "records",
+          "places"
+        ],
+        [
+          "circle",
+          "vocab"
+        ],
+        [
+          "runs",
+          "vocab"
+        ],
+        [
+          "places",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "vocab"
+        ],
+        [
+          "workspace",
+          "keys"
+        ],
+        [
+          "workspace",
+          "rules"
+        ],
+        [
+          "workspace",
+          "records"
+        ],
+        [
+          "workspace",
+          "circle"
+        ],
+        [
+          "workspace",
+          "runs"
+        ],
+        [
+          "workspace",
+          "places"
+        ],
+        [
+          "web",
+          "vocab"
+        ],
+        [
+          "web",
+          "workspace"
+        ]
+      ],
+      "failurePath": true,
+      "id": "S-14",
+      "summary": "Failure paths: cloud unreachable, cap reached, no key, bad licence, offline pack, sensitive card, removed member."
+    }
+  ],
+  "schema": 1
+}

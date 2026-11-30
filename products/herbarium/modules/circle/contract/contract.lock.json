@@ -1,0 +1,2924 @@
+{
+  "approvedBy": "orchestrator",
+  "document": {
+    "events": {},
+    "module": "circle",
+    "operations": {
+      "accept_invitation": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "invitationId": "id-1",
+              "opId": "op-1"
+            }
+          },
+          "rejected": {
+            "input": {
+              "invitationId": "id-1",
+              "opId": "op-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "circle.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "invitationId": "id-1",
+              "opId": "op-1"
+            },
+            "name": "default",
+            "output": {
+              "dayLogId": "id-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "invitationId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "invitationId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLogId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "dayLogId"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied once for the operation id and the output describes it.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Accepts an invitation (CORE-40).",
+        "usesAi": false
+      },
+      "activity_timeline": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "cursor": "cursor-1",
+              "dayLogId": "id-1",
+              "limit": 25,
+              "specimenId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "items": [
+                {
+                  "id": "id-1",
+                  "what": {
+                    "specimenId": "id-1",
+                    "text": "One sentence."
+                  },
+                  "who": {
+                    "actor": "label",
+                    "at": "2026-11-24T09:00:00.000Z",
+                    "kind": "agent"
+                  }
+                }
+              ],
+              "nextCursor": "cursor-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "cursor": [
+            "N-27"
+          ],
+          "dayLogId": [
+            "N-27"
+          ],
+          "limit": [
+            "N-27"
+          ],
+          "specimenId": [
+            "N-27"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "dayLogId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "limit": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "specimenId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": {
+          "defaultLimit": 25,
+          "maxLimit": 100,
+          "ordering": "at descending",
+          "pagination": "cursor"
+        },
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "what": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "specimenId": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "text": {
+                        "maxLength": 2000,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ],
+                    "type": "object"
+                  },
+                  "who": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "actor": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "at": {
+                        "format": "date-time",
+                        "maxLength": 40,
+                        "type": "string"
+                      },
+                      "kind": {
+                        "enum": [
+                          "agent",
+                          "comment",
+                          "suggestion",
+                          "validation",
+                          "confirmation"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "actor",
+                      "at"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "id",
+                  "who",
+                  "what"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "nextCursor": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Lists the activity of a record or day-log in time order (CORE-37).",
+        "usesAi": false
+      },
+      "circle_count": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "circles": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-36",
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "circles": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "circles"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Counts the day-logs the account shares with others (CORE-22, CORE-40).",
+        "usesAi": false
+      },
+      "describe": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "contractHash": "0",
+              "module": "example",
+              "version": "1.0.0"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "contractHash": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "module",
+            "version",
+            "contractHash"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "health": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "dependencies": {},
+              "ready": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "dependencies": {
+              "additionalProperties": {
+                "enum": [
+                  "up",
+                  "down"
+                ],
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "ready": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ready",
+            "dependencies"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "invite_member": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "conflict": {
+            "input": {
+              "dayLogId": "id-1",
+              "email": "friend@example.org",
+              "opId": "op-1"
+            }
+          },
+          "rejected": {
+            "input": {
+              "dayLogId": "id-1",
+              "email": "friend@example.org",
+              "opId": "op-1"
+            }
+          }
+        },
+        "errors": {
+          "conflict": {
+            "class": "conflict",
+            "code": "circle.conflict",
+            "meaning": "The state changed since it was read; read again and retry.",
+            "retryable": false
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "dayLogId": "id-1",
+              "email": "friend@example.org",
+              "opId": "op-1"
+            },
+            "name": "default",
+            "output": {
+              "invitationId": "id-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLogId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "email": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "dayLogId",
+            "email"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "invitationId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "invitationId"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied once for the operation id and the output describes it.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Invites a person by email to a day-log (CORE-40).",
+        "usesAi": false
+      },
+      "list_circles": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "circles": [
+                {
+                  "circle": "id-1",
+                  "dayLogKey": "key-1",
+                  "owner": "label"
+                }
+              ]
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "circles": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "circle": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "dayLogKey": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "owner": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "circle",
+                  "dayLogKey",
+                  "owner"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            }
+          },
+          "required": [
+            "circles"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output holds only the caller's own rows.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.4.0",
+        "size": "S",
+        "summary": "Lists the day-logs of other accounts that the caller joined (CORE-40).",
+        "usesAi": false
+      },
+      "list_shared": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "cursor": "cursor-1",
+              "limit": 25
+            },
+            "name": "default",
+            "output": {
+              "items": [
+                {
+                  "ref": {
+                    "dayLog": {
+                      "day": "2026-11-24T09:00:00.000Z",
+                      "key": "key-1",
+                      "label": {
+                        "name": "label",
+                        "placeName": "label"
+                      }
+                    },
+                    "recordKey": "key-2"
+                  },
+                  "status": {
+                    "flags": {
+                      "lane": "on_device",
+                      "sensitive": false,
+                      "state": "draft"
+                    },
+                    "identity": {
+                      "name": "label",
+                      "rank": "species"
+                    }
+                  },
+                  "tally": {
+                    "owner": "label",
+                    "revision": 1,
+                    "validations": 0
+                  }
+                }
+              ],
+              "nextCursor": "cursor-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "cursor": [
+            "N-27"
+          ],
+          "limit": [
+            "N-27"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "limit": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": {
+          "defaultLimit": 25,
+          "maxLimit": 100,
+          "ordering": "day descending, record key ascending",
+          "pagination": "cursor"
+        },
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "ref": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dayLog": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "day": {
+                            "format": "date-time",
+                            "maxLength": 40,
+                            "type": "string"
+                          },
+                          "key": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "label": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "maxLength": 200,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "placeName": {
+                                "maxLength": 200,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "day"
+                        ],
+                        "type": "object"
+                      },
+                      "recordKey": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "recordKey",
+                      "dayLog"
+                    ],
+                    "type": "object"
+                  },
+                  "status": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "flags": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "lane": {
+                            "enum": [
+                              "on_device",
+                              "in_cloud"
+                            ],
+                            "type": "string"
+                          },
+                          "sensitive": {
+                            "type": "boolean"
+                          },
+                          "state": {
+                            "enum": [
+                              "draft",
+                              "tied",
+                              "awaiting",
+                              "confirmed",
+                              "rejected"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "state",
+                          "sensitive"
+                        ],
+                        "type": "object"
+                      },
+                      "identity": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "maxLength": 200,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "rank": {
+                            "enum": [
+                              "species",
+                              "genus",
+                              "family"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "identity",
+                      "flags"
+                    ],
+                    "type": "object"
+                  },
+                  "tally": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "owner": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "revision": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "validations": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "revision",
+                      "validations",
+                      "owner"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "ref",
+                  "status",
+                  "tally"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "nextCursor": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; a caller with no membership gets an empty list. The owner or an administrator of the account sees every shared record; a member sees only the records of the day-logs the member belongs to, ordered by day, newest first, then by record key.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.4.0",
+        "size": "M",
+        "summary": "Lists the shared records the caller may read in this account: all of them for its owner, those of the caller's day-logs for a member (CORE-40).",
+        "usesAi": false
+      },
+      "post_comment": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "opId": "op-1",
+              "specimenId": "id-1",
+              "text": "One sentence."
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "opId": "op-1",
+              "specimenId": "id-1",
+              "text": "One sentence."
+            },
+            "name": "default",
+            "output": {
+              "event": {
+                "id": "id-1",
+                "what": {
+                  "specimenId": "id-1",
+                  "text": "One sentence."
+                },
+                "who": {
+                  "actor": "label",
+                  "at": "2026-11-24T09:00:00.000Z",
+                  "kind": "agent"
+                }
+              }
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "specimenId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "text": {
+              "maxLength": 2000,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "specimenId",
+            "text"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "what": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "specimenId": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "text": {
+                      "maxLength": 2000,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                "who": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "actor": {
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "at": {
+                      "format": "date-time",
+                      "maxLength": 40,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "agent",
+                        "comment",
+                        "suggestion",
+                        "validation",
+                        "confirmation"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "actor",
+                    "at"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "who",
+                "what"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "event"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied once for the operation id and the output describes it.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Posts a comment on a record (CORE-37, CORE-40).",
+        "usesAi": false
+      },
+      "publish_record": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "dayLog": {
+                "day": "2026-11-24T09:00:00.000Z",
+                "key": "key-1",
+                "label": {
+                  "name": "label",
+                  "placeName": "label"
+                }
+              },
+              "licence": "All rights reserved",
+              "opId": "op-1",
+              "photos": [
+                {
+                  "data": "aGVsbG8=",
+                  "organ": "leaf",
+                  "size": {
+                    "height": 1,
+                    "width": 1
+                  }
+                }
+              ],
+              "record": {
+                "key": "key-2",
+                "status": {
+                  "flags": {
+                    "lane": "on_device",
+                    "sensitive": false,
+                    "state": "draft"
+                  },
+                  "identity": {
+                    "name": "label",
+                    "rank": "species"
+                  }
+                }
+              },
+              "traits": [
+                {
+                  "trait": "label",
+                  "unit": "label",
+                  "value": "label"
+                }
+              ]
+            }
+          },
+          "store_unavailable": {
+            "input": {
+              "dayLog": {
+                "day": "2026-11-24T09:00:00.000Z",
+                "key": "key-1",
+                "label": {
+                  "name": "label",
+                  "placeName": "label"
+                }
+              },
+              "licence": "All rights reserved",
+              "opId": "op-1",
+              "photos": [
+                {
+                  "data": "/9j/4AAQ",
+                  "organ": "leaf",
+                  "size": {
+                    "height": 1,
+                    "width": 1
+                  }
+                }
+              ],
+              "record": {
+                "key": "key-2",
+                "status": {
+                  "flags": {
+                    "lane": "on_device",
+                    "sensitive": false,
+                    "state": "draft"
+                  },
+                  "identity": {
+                    "name": "label",
+                    "rank": "species"
+                  }
+                }
+              },
+              "traits": [
+                {
+                  "trait": "label",
+                  "unit": "label",
+                  "value": "label"
+                }
+              ]
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          },
+          "store_unavailable": {
+            "class": "upstream_unavailable",
+            "code": "circle.store_unavailable",
+            "meaning": "The cloud store could not be reached or did not accept the change.",
+            "retryable": true
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "dayLog": {
+                "day": "2026-11-24T09:00:00.000Z",
+                "key": "key-1",
+                "label": {
+                  "name": "label",
+                  "placeName": "label"
+                }
+              },
+              "licence": "All rights reserved",
+              "opId": "op-1",
+              "photos": [
+                {
+                  "data": "/9j/4AAQ",
+                  "organ": "leaf",
+                  "size": {
+                    "height": 1,
+                    "width": 1
+                  }
+                }
+              ],
+              "record": {
+                "key": "key-2",
+                "status": {
+                  "flags": {
+                    "lane": "on_device",
+                    "sensitive": false,
+                    "state": "draft"
+                  },
+                  "identity": {
+                    "name": "label",
+                    "rank": "species"
+                  }
+                }
+              },
+              "traits": [
+                {
+                  "trait": "label",
+                  "unit": "label",
+                  "value": "label"
+                }
+              ]
+            },
+            "name": "default",
+            "output": {
+              "photos": 1,
+              "revision": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "licence": [
+            "N-27"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLog": {
+              "additionalProperties": false,
+              "properties": {
+                "day": {
+                  "format": "date-time",
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                "key": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "label": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "placeName": {
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "day"
+              ],
+              "type": "object"
+            },
+            "licence": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "photos": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "maxLength": 560000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "organ": {
+                    "enum": [
+                      "leaf",
+                      "flower",
+                      "fruit",
+                      "stem",
+                      "bark",
+                      "whole_plant",
+                      "habitat"
+                    ],
+                    "type": "string"
+                  },
+                  "size": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "height": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "width": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "organ",
+                  "size",
+                  "data"
+                ],
+                "type": "object"
+              },
+              "maxItems": 6,
+              "type": "array"
+            },
+            "record": {
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "status": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "flags": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "lane": {
+                          "enum": [
+                            "on_device",
+                            "in_cloud"
+                          ],
+                          "type": "string"
+                        },
+                        "sensitive": {
+                          "type": "boolean"
+                        },
+                        "state": {
+                          "enum": [
+                            "draft",
+                            "tied",
+                            "awaiting",
+                            "confirmed",
+                            "rejected"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "state",
+                        "sensitive"
+                      ],
+                      "type": "object"
+                    },
+                    "identity": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "rank": {
+                          "enum": [
+                            "species",
+                            "genus",
+                            "family"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "identity",
+                    "flags"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "key",
+                "status"
+              ],
+              "type": "object"
+            },
+            "traits": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "trait": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "unit": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "value": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "trait",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            }
+          },
+          "required": [
+            "opId",
+            "dayLog",
+            "record",
+            "traits",
+            "photos"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "photos": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "revision": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "revision",
+            "photos"
+          ],
+          "type": "object"
+        },
+        "post": "The copy of the record is stored once for the operation id; a call without a licence keeps the licence of the earlier copy, and a first copy without one is all rights reserved. A sensitive record is stored with no photograph, and every photograph of any other record must decode as a JPEG, otherwise the call is rejected before the store is touched.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema. Only the owner or an administrator of the account publishes.",
+        "requiredAction": null,
+        "since": "1.4.0",
+        "size": "L",
+        "summary": "Stores the shared copy of one record of a day-log, replacing the earlier copy (CORE-40, CORE-28). A sensitive record is stored without photographs; no copy ever holds coordinates.",
+        "usesAi": false
+      },
+      "read_shared": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "recordKey": "key-2"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "circle.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "recordKey": "key-2"
+            },
+            "name": "default",
+            "output": {
+              "content": {
+                "photos": [
+                  {
+                    "credit": {
+                      "attribution": "label",
+                      "licence": "All rights reserved"
+                    },
+                    "image": {
+                      "data": "aGVsbG8=",
+                      "organ": "leaf",
+                      "size": {
+                        "height": 1,
+                        "width": 1
+                      }
+                    }
+                  }
+                ],
+                "traits": [
+                  {
+                    "trait": "label",
+                    "unit": "label",
+                    "value": "label"
+                  }
+                ]
+              },
+              "head": {
+                "ref": {
+                  "dayLog": {
+                    "day": "2026-11-24T09:00:00.000Z",
+                    "key": "key-1",
+                    "label": {
+                      "name": "label",
+                      "placeName": "label"
+                    }
+                  },
+                  "recordKey": "key-2"
+                },
+                "status": {
+                  "flags": {
+                    "lane": "on_device",
+                    "sensitive": false,
+                    "state": "draft"
+                  },
+                  "identity": {
+                    "name": "label",
+                    "rank": "species"
+                  }
+                },
+                "tally": {
+                  "owner": "label",
+                  "revision": 1,
+                  "validations": 0
+                }
+              },
+              "viewer": "member"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "viewer": [
+            "N-27"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "recordKey": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "recordKey"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "content": {
+              "additionalProperties": false,
+              "properties": {
+                "photos": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "credit": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "attribution": {
+                            "maxLength": 2000,
+                            "type": "string"
+                          },
+                          "licence": {
+                            "maxLength": 200,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "licence",
+                          "attribution"
+                        ],
+                        "type": "object"
+                      },
+                      "image": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "data": {
+                            "maxLength": 560000,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "organ": {
+                            "enum": [
+                              "leaf",
+                              "flower",
+                              "fruit",
+                              "stem",
+                              "bark",
+                              "whole_plant",
+                              "habitat"
+                            ],
+                            "type": "string"
+                          },
+                          "size": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "height": {
+                                "maximum": 1000000000,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "width": {
+                                "maximum": 1000000000,
+                                "minimum": 0,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "width",
+                              "height"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "organ",
+                          "size",
+                          "data"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "image",
+                      "credit"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 6,
+                  "type": "array"
+                },
+                "traits": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "trait": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "unit": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "value": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "trait",
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 50,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "traits",
+                "photos"
+              ],
+              "type": "object"
+            },
+            "head": {
+              "additionalProperties": false,
+              "properties": {
+                "ref": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dayLog": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "day": {
+                          "format": "date-time",
+                          "maxLength": 40,
+                          "type": "string"
+                        },
+                        "key": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "label": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "maxLength": 200,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "placeName": {
+                              "maxLength": 200,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "label",
+                        "day"
+                      ],
+                      "type": "object"
+                    },
+                    "recordKey": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "recordKey",
+                    "dayLog"
+                  ],
+                  "type": "object"
+                },
+                "status": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "flags": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "lane": {
+                          "enum": [
+                            "on_device",
+                            "in_cloud"
+                          ],
+                          "type": "string"
+                        },
+                        "sensitive": {
+                          "type": "boolean"
+                        },
+                        "state": {
+                          "enum": [
+                            "draft",
+                            "tied",
+                            "awaiting",
+                            "confirmed",
+                            "rejected"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "state",
+                        "sensitive"
+                      ],
+                      "type": "object"
+                    },
+                    "identity": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "rank": {
+                          "enum": [
+                            "species",
+                            "genus",
+                            "family"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "identity",
+                    "flags"
+                  ],
+                  "type": "object"
+                },
+                "tally": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "owner": {
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "revision": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "validations": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "revision",
+                    "validations",
+                    "owner"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "ref",
+                "status",
+                "tally"
+              ],
+              "type": "object"
+            },
+            "viewer": {
+              "enum": [
+                "owner",
+                "member"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "head",
+            "content",
+            "viewer"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; a caller who is not a member of the day-log of the record gets not_found. The viewer is owner for the owner or an administrator of the account and member for everyone else; a sensitive record is answered without photographs and without a place.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.4.0",
+        "size": "M",
+        "summary": "Returns one shared record with its traits and photographs to the owner or a member of its day-log (CORE-37, CORE-40).",
+        "usesAi": false
+      },
+      "remember_circle": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "circle": "id-1",
+              "dayLogKey": "key-1",
+              "opId": "op-1",
+              "owner": "label"
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "circle": "id-1",
+              "dayLogKey": "key-1",
+              "opId": "op-1",
+              "owner": "label"
+            },
+            "name": "default",
+            "output": {
+              "remembered": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "dayLogKey": [
+            "N-27"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "circle": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "dayLogKey": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "owner": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "circle",
+            "dayLogKey",
+            "owner"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "remembered": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "remembered"
+          ],
+          "type": "object"
+        },
+        "post": "One row per caller, account and day-log; a repeat changes nothing and answers false.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.4.0",
+        "size": "S",
+        "summary": "Keeps, in the caller's own account, that the caller joined a day-log of another account (CORE-40).",
+        "usesAi": false
+      },
+      "remove_comment": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "commentId": "id-1",
+              "opId": "op-1"
+            }
+          },
+          "rejected": {
+            "input": {
+              "commentId": "id-1",
+              "opId": "op-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "circle.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "commentId": "id-1",
+              "opId": "op-1"
+            },
+            "name": "default",
+            "output": {
+              "removed": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "commentId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "commentId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "removed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "removed"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied once for the operation id and the output describes it.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Removes a comment; the day-log owner may remove any (CORE-40).",
+        "usesAi": false
+      },
+      "remove_member": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "dayLogId": "id-1",
+              "memberId": "id-1",
+              "opId": "op-1"
+            }
+          },
+          "rejected": {
+            "input": {
+              "dayLogId": "id-1",
+              "memberId": "id-1",
+              "opId": "op-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "circle.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "dayLogId": "id-1",
+              "memberId": "id-1",
+              "opId": "op-1"
+            },
+            "name": "default",
+            "output": {
+              "removed": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLogId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "memberId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "dayLogId",
+            "memberId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "removed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "removed"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied once for the operation id and the output describes it.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Removes a member from a day-log (CORE-40).",
+        "usesAi": false
+      },
+      "share_scope": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "dayLogId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "members": [
+                {
+                  "id": "id-1",
+                  "since": "2026-11-24T09:00:00.000Z",
+                  "who": {
+                    "displayName": "label",
+                    "role": "owner"
+                  }
+                }
+              ],
+              "sensitiveWithheld": 1
+            }
+          },
+          {
+            "input": {
+              "dayLogId": "id-1"
+            },
+            "name": "empty",
+            "output": {
+              "members": [],
+              "sensitiveWithheld": 0
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLogId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "dayLogId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "members": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "since": {
+                    "format": "date-time",
+                    "maxLength": 40,
+                    "type": "string"
+                  },
+                  "who": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "displayName": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "role": {
+                        "enum": [
+                          "owner",
+                          "member"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "displayName",
+                      "role"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "id",
+                  "who",
+                  "since"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "sensitiveWithheld": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "members",
+            "sensitiveWithheld"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state, empty when nothing is shared yet.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Returns who can see a day-log and how many sensitive records are withheld from them (CORE-40, CORE-28). A day-log with no members and no records is a normal state (a fresh day-log before anything is shared) and answers with empty lists.",
+        "usesAi": false
+      },
+      "suggest_species": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "opId": "op-1",
+              "specimenId": "id-1",
+              "taxonId": "id-1",
+              "traits": [
+                {
+                  "trait": "label",
+                  "unit": "label",
+                  "value": "label"
+                }
+              ]
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "opId": "op-1",
+              "specimenId": "id-1",
+              "taxonId": "id-1",
+              "traits": [
+                {
+                  "trait": "label",
+                  "unit": "label",
+                  "value": "label"
+                }
+              ]
+            },
+            "name": "default",
+            "output": {
+              "event": {
+                "id": "id-1",
+                "what": {
+                  "specimenId": "id-1",
+                  "text": "One sentence."
+                },
+                "who": {
+                  "actor": "label",
+                  "at": "2026-11-24T09:00:00.000Z",
+                  "kind": "agent"
+                }
+              }
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "taxonName": [
+            "N-27"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "specimenId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "taxonId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "taxonName": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "traits": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "trait": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "unit": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "value": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "trait",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            }
+          },
+          "required": [
+            "opId",
+            "specimenId",
+            "taxonId",
+            "traits"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "what": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "specimenId": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "text": {
+                      "maxLength": 2000,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                "who": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "actor": {
+                      "maxLength": 200,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "at": {
+                      "format": "date-time",
+                      "maxLength": 40,
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "agent",
+                        "comment",
+                        "suggestion",
+                        "validation",
+                        "confirmation"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "actor",
+                    "at"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "who",
+                "what"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "event"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied once for the operation id and the output describes it.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Records a member's suggested species with the traits that support it (CORE-40).",
+        "usesAi": false
+      },
+      "validate_record": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "conflict": {
+            "input": {
+              "opId": "op-1",
+              "specimenId": "id-1"
+            }
+          },
+          "rejected": {
+            "input": {
+              "opId": "op-1",
+              "specimenId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "conflict": {
+            "class": "conflict",
+            "code": "circle.conflict",
+            "meaning": "The state changed since it was read; read again and retry.",
+            "retryable": false
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "opId": "op-1",
+              "specimenId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "validations": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "specimenId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "specimenId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "validations": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "validations"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied once for the operation id and the output describes it.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Records a second human confirmation of a record (CORE-40).",
+        "usesAi": false
+      },
+      "withdraw_shared": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "dayLogKey": "key-1",
+              "opId": "op-1"
+            }
+          },
+          "store_unavailable": {
+            "input": {
+              "dayLogKey": "key-1",
+              "opId": "op-1"
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "circle.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          },
+          "store_unavailable": {
+            "class": "upstream_unavailable",
+            "code": "circle.store_unavailable",
+            "meaning": "The cloud store could not be reached or did not accept the change.",
+            "retryable": true
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "dayLogKey": "key-1",
+              "opId": "op-1"
+            },
+            "name": "default",
+            "output": {
+              "removed": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "dayLogKey": [
+            "N-27"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLogKey": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-27"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "removed": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "removed"
+          ],
+          "type": "object"
+        },
+        "post": "No copy and no photograph of the withdrawn day-logs remains in the store.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema. Only the owner or an administrator of the account withdraws.",
+        "requiredAction": null,
+        "since": "1.4.0",
+        "size": "S",
+        "summary": "Removes the shared copies and their photographs of one day-log, or of every day-log of the account (CORE-40, CORE-22).",
+        "usesAi": false
+      }
+    },
+    "rulesHash": null,
+    "schema": 1,
+    "version": "1.4.2"
+  },
+  "hash": "f7ebde1660d58e35bcef216ed605347baa9fa5adb7b6e9657ffb0d80ae4a5fc4",
+  "lockedAt": "2026-11-28T19:30:54.005Z",
+  "module": "circle",
+  "rulesHash": null,
+  "schema": 1,
+  "version": "1.4.2"
+}

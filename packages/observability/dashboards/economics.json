@@ -1,0 +1,8 @@
+{
+  "title": "Economics",
+  "panels": [
+    { "title": "Cost per tenant per month", "query": "SELECT tenant_id, SUM(total_cost_micros) FROM obs_usage_facts GROUP BY tenant_id", "visualization": "table" },
+    { "title": "Margin per tenant", "query": "SELECT tenant_id, marginMicros FROM margin_view", "visualization": "bar" },
+    { "title": "Negative margin alerts", "query": "SELECT * FROM obs_incidents WHERE component='billing'", "visualization": "table" }
+  ]
+}

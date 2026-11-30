@@ -1,0 +1,1869 @@
+{
+  "approvedBy": "Orchestrator",
+  "document": {
+    "events": {},
+    "module": "keys",
+    "operations": {
+      "browse_tree": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "cursor": "cursor-1",
+              "limit": 25,
+              "packId": "id-1",
+              "parentId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "items": [
+                {
+                  "facts": {
+                    "family": "label",
+                    "rank": "species",
+                    "stats": {
+                      "hasStatus": true,
+                      "photoCount": 1
+                    }
+                  },
+                  "id": "id-1",
+                  "names": {
+                    "authority": "label",
+                    "commonName": "label",
+                    "name": "label"
+                  }
+                }
+              ],
+              "nextCursor": "cursor-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "cursor": [
+            "N-14",
+            "N-24"
+          ],
+          "limit": [
+            "N-14",
+            "N-24"
+          ],
+          "packId": [
+            "N-14",
+            "N-24"
+          ],
+          "parentId": [
+            "N-14",
+            "N-24"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "limit": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "packId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "parentId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": {
+          "defaultLimit": 25,
+          "maxLimit": 100,
+          "ordering": "name ascending",
+          "pagination": "cursor"
+        },
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-14",
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "facts": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "family": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "rank": {
+                        "enum": [
+                          "species",
+                          "genus",
+                          "family"
+                        ],
+                        "type": "string"
+                      },
+                      "stats": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "hasStatus": {
+                            "type": "boolean"
+                          },
+                          "photoCount": {
+                            "maximum": 1000000000,
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "photoCount",
+                          "hasStatus"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "rank",
+                      "family",
+                      "stats"
+                    ],
+                    "type": "object"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "names": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "authority": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "commonName": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "name": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "id",
+                  "names",
+                  "facts"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "nextCursor": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Walks the family, genus and species tree of the active packs (CORE-38).",
+        "usesAi": false
+      },
+      "describe": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "contractHash": "0",
+              "module": "example",
+              "version": "1.0.0"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "contractHash": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "module",
+            "version",
+            "contractHash"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "get_species": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "taxonId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "keys.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "taxonId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "page": {
+                "body": {
+                  "description": "One sentence.",
+                  "similar": [
+                    "id-1"
+                  ],
+                  "traits": [
+                    {
+                      "trait": "label",
+                      "unit": "label",
+                      "value": "label"
+                    }
+                  ]
+                },
+                "credits": [
+                  "label"
+                ],
+                "head": {
+                  "facts": {
+                    "family": "label",
+                    "rank": "species",
+                    "stats": {
+                      "hasStatus": true,
+                      "photoCount": 1
+                    }
+                  },
+                  "id": "id-1",
+                  "names": {
+                    "authority": "label",
+                    "commonName": "label",
+                    "name": "label"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "taxonId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "taxonId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-14",
+          "N-16",
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "page": {
+              "additionalProperties": false,
+              "properties": {
+                "body": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "description": {
+                      "maxLength": 2000,
+                      "type": "string"
+                    },
+                    "similar": {
+                      "items": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "maxItems": 50,
+                      "type": "array"
+                    },
+                    "traits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "trait": {
+                            "maxLength": 200,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "unit": {
+                            "maxLength": 200,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "value": {
+                            "maxLength": 200,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "trait",
+                          "value"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 50,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "traits",
+                    "similar"
+                  ],
+                  "type": "object"
+                },
+                "credits": {
+                  "items": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 50,
+                  "type": "array"
+                },
+                "head": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "facts": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "family": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "rank": {
+                          "enum": [
+                            "species",
+                            "genus",
+                            "family"
+                          ],
+                          "type": "string"
+                        },
+                        "stats": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "hasStatus": {
+                              "type": "boolean"
+                            },
+                            "photoCount": {
+                              "maximum": 1000000000,
+                              "minimum": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "photoCount",
+                            "hasStatus"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "rank",
+                        "family",
+                        "stats"
+                      ],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "names": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "authority": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "commonName": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "names",
+                    "facts"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "head",
+                "body",
+                "credits"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "page"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Returns a species page: names, traits, similar species, credits (CORE-38).",
+        "usesAi": false
+      },
+      "health": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "dependencies": {},
+              "ready": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "dependencies": {
+              "additionalProperties": {
+                "enum": [
+                  "up",
+                  "down"
+                ],
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "ready": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ready",
+            "dependencies"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "import_key": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "conflict": {
+            "input": {
+              "attribution": "One sentence.",
+              "content": "One sentence.",
+              "licence": "CC-BY-4.0",
+              "opId": "op-1",
+              "region": "label",
+              "sourceUrl": "label",
+              "title": "label"
+            }
+          },
+          "rejected": {
+            "input": {
+              "attribution": "One sentence.",
+              "content": "One sentence.",
+              "licence": "label",
+              "opId": "op-1",
+              "region": "label",
+              "sourceUrl": "label",
+              "title": "label"
+            }
+          }
+        },
+        "errors": {
+          "conflict": {
+            "class": "conflict",
+            "code": "keys.conflict",
+            "meaning": "The state changed since it was read; read again and retry.",
+            "retryable": false
+          },
+          "rejected": {
+            "class": "validation",
+            "code": "keys.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "attribution": "One sentence.",
+              "content": "One sentence.",
+              "licence": "CC0-1.0",
+              "opId": "op-1",
+              "region": "label",
+              "sourceUrl": "label",
+              "title": "label"
+            },
+            "name": "default",
+            "output": {
+              "packId": "id-1",
+              "problems": [
+                "label"
+              ],
+              "rules": 1,
+              "taxa": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "sourceUrl": [
+            "N-24"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "attribution": {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            "content": {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            "licence": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "region": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sourceUrl": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "title",
+            "region",
+            "licence",
+            "attribution",
+            "content"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 6000,
+          "p50": 200,
+          "p95": 1500
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "packId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "problems": {
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "rules": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "taxa": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "packId",
+            "taxa",
+            "rules",
+            "problems"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied exactly once for the operation id; a repeat with the same id returns the same output and writes nothing more; the output describes the stored result and a refusal leaves every row unchanged.",
+        "pre": "The caller is signed in and acts only on rows of their own account; the input matches the schema and carries the operation id that identifies this attempt, so a retry can be recognised.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "L",
+        "summary": "Parses a published key (text, table or one PDF page) into key rules with its source, licence and attribution (CORE-03, CORE-27).",
+        "usesAi": false
+      },
+      "list_packs": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "cursor": "cursor-1",
+              "limit": 25
+            },
+            "name": "default",
+            "output": {
+              "items": [
+                {
+                  "about": {
+                    "credit": {
+                      "attribution": "One sentence.",
+                      "licence": "label"
+                    },
+                    "region": "label",
+                    "title": "label"
+                  },
+                  "files": {
+                    "photos": 1,
+                    "sizeBytes": 1,
+                    "updatedAt": "2026-11-24T09:00:00.000Z"
+                  },
+                  "id": "id-1"
+                }
+              ],
+              "nextCursor": "cursor-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "cursor": [
+            "N-24"
+          ],
+          "limit": [
+            "N-24"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "limit": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": {
+          "defaultLimit": 25,
+          "maxLimit": 100,
+          "ordering": "title ascending",
+          "pagination": "cursor"
+        },
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "about": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "credit": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "attribution": {
+                            "maxLength": 2000,
+                            "type": "string"
+                          },
+                          "licence": {
+                            "maxLength": 200,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "licence",
+                          "attribution"
+                        ],
+                        "type": "object"
+                      },
+                      "region": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "region",
+                      "credit"
+                    ],
+                    "type": "object"
+                  },
+                  "files": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "photos": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "sizeBytes": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "updatedAt": {
+                        "format": "date-time",
+                        "maxLength": 40,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sizeBytes",
+                      "photos",
+                      "updatedAt"
+                    ],
+                    "type": "object"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "about",
+                  "files"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "nextCursor": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Lists the key packs of the account with size, licence and attribution (CORE-43).",
+        "usesAi": false
+      },
+      "nativity_and_status": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "region": "label",
+              "taxonId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "keys.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "region": "label",
+              "taxonId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "nativity": "label",
+              "source": "label",
+              "status": "label"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "nativity": [
+            "N-24"
+          ],
+          "region": [
+            "N-24"
+          ],
+          "source": [
+            "N-24"
+          ],
+          "status": [
+            "N-24"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "region": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "taxonId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "taxonId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "nativity": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "source": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Returns nativity and conservation status only where an openly licensed source states them (CORE-38).",
+        "usesAi": false
+      },
+      "pack_download_plan": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "packId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "keys.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "packId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "bytes": 1,
+              "files": 1,
+              "packId": "id-1",
+              "photos": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "packId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "packId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "files": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "packId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "photos": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "packId",
+            "files",
+            "bytes",
+            "photos"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Plans the offline download of a pack with its photographs at the sizes the screens use (CORE-43).",
+        "usesAi": false
+      },
+      "reference_photos": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "limit": 25,
+              "taxonId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "keys.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "limit": 25,
+              "taxonId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "photos": [
+                {
+                  "credit": {
+                    "attribution": "One sentence.",
+                    "licence": "label"
+                  },
+                  "size": {
+                    "height": 1,
+                    "width": 1
+                  },
+                  "url": "label"
+                }
+              ]
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "limit": [
+            "N-24"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "taxonId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "taxonId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "photos": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "credit": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "attribution": {
+                        "maxLength": 2000,
+                        "type": "string"
+                      },
+                      "licence": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "licence",
+                      "attribution"
+                    ],
+                    "type": "object"
+                  },
+                  "size": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "height": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "width": {
+                        "maximum": 1000000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ],
+                    "type": "object"
+                  },
+                  "url": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url",
+                  "size",
+                  "credit"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            }
+          },
+          "required": [
+            "photos"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Returns the licensed reference photographs of a taxon with their credit, for the candidate cards and the species page (CORE-35, CORE-38).",
+        "usesAi": false
+      },
+      "rule_sections": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "taxonId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "keys.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "taxonId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "cites": [
+                {
+                  "packId": "id-1",
+                  "quote": "One sentence.",
+                  "section": "label"
+                }
+              ],
+              "traits": [
+                {
+                  "trait": "label",
+                  "unit": "label",
+                  "value": "label"
+                }
+              ]
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "taxonId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "taxonId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-14",
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "cites": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "packId": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "quote": {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  "section": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "packId",
+                  "section",
+                  "quote"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "traits": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "trait": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "unit": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "value": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "trait",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            }
+          },
+          "required": [
+            "traits",
+            "cites"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Returns the key rules of a taxon with the pack, the section and the quoted text each rule came from, so the truth engine can match and cite them (CORE-05, CORE-07).",
+        "usesAi": false
+      },
+      "search_taxa": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "cursor": "cursor-1",
+              "limit": 25,
+              "packId": "id-1",
+              "query": "label",
+              "rank": "species"
+            },
+            "name": "default",
+            "output": {
+              "items": [
+                {
+                  "facts": {
+                    "family": "label",
+                    "rank": "species",
+                    "stats": {
+                      "hasStatus": true,
+                      "photoCount": 1
+                    }
+                  },
+                  "id": "id-1",
+                  "names": {
+                    "authority": "label",
+                    "commonName": "label",
+                    "name": "label"
+                  }
+                }
+              ],
+              "nextCursor": "cursor-1"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "cursor": [
+            "N-24"
+          ],
+          "limit": [
+            "N-24"
+          ],
+          "packId": [
+            "N-24"
+          ],
+          "rank": [
+            "N-24"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "limit": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "packId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "query": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "rank": {
+              "enum": [
+                "species",
+                "genus",
+                "family"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": {
+          "defaultLimit": 25,
+          "maxLimit": 100,
+          "ordering": "name ascending",
+          "pagination": "cursor"
+        },
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "facts": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "family": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "rank": {
+                        "enum": [
+                          "species",
+                          "genus",
+                          "family"
+                        ],
+                        "type": "string"
+                      },
+                      "stats": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "hasStatus": {
+                            "type": "boolean"
+                          },
+                          "photoCount": {
+                            "maximum": 1000000000,
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "photoCount",
+                          "hasStatus"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "rank",
+                      "family",
+                      "stats"
+                    ],
+                    "type": "object"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "names": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "authority": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "commonName": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "name": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "id",
+                  "names",
+                  "facts"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "nextCursor": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Searches taxa by scientific or common name in the active packs (CORE-38, CORE-35).",
+        "usesAi": false
+      },
+      "trait_diagram_data": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "taxonId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "keys.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "taxonId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "drawing": "leaf",
+              "traits": [
+                {
+                  "trait": "label",
+                  "unit": "label",
+                  "value": "label"
+                }
+              ]
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "drawing": [
+            "N-24"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "taxonId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "taxonId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-24"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "drawing": {
+              "enum": [
+                "leaf",
+                "flower",
+                "whole"
+              ],
+              "type": "string"
+            },
+            "traits": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "trait": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "unit": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "value": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "trait",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            }
+          },
+          "required": [
+            "traits",
+            "drawing"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state of the account's own records at the time of the call, in the stated order, and a list continues from its cursor without repeating or skipping a row.",
+        "pre": "The caller is signed in and reads only rows of their own account; the input matches the schema and every identifier it names belongs to that account.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Returns the data the deterministic trait diagram is drawn from when no licensed photograph exists (CORE-38).",
+        "usesAi": false
+      }
+    },
+    "rulesHash": null,
+    "schema": 1,
+    "version": "1.2.2"
+  },
+  "hash": "42cb0012e13b04fb163b0570c03b76d9e50a122601e0993e0769a8f3db4f7054",
+  "lockedAt": "2026-11-24T16:01:14.160Z",
+  "module": "keys",
+  "rulesHash": null,
+  "schema": 1,
+  "version": "1.2.2"
+}

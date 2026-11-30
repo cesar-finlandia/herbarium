@@ -1,0 +1,128 @@
+/* Public base element layer of Herbarium (DP-E2E-BROWSER-TESTING, ruling on C-006 §1).
+   Every public route (the shell header, /login, /signup, /forgot, /reset, /activate,
+   /signin/link, /about, /privacy, /terms, the footer) renders plain HTML elements with
+   no class of their own. Without this layer the browser draws them, and the craft
+   render audit fails them (CRF-01/CRF-02: native buttons, blue links, serif headings,
+   blue checkboxes).
+   The Studio landing components (.ls-*) and the dashboard do not change: the whole
+   layer lives in `@layer herbarium-base`, so every unlayered author rule — every kit,
+   Studio and dashboard rule — wins over it regardless of specificity. Selectors stay at
+   element level on top of that. The layer only lifts truly bare elements off the
+   browser default, which is what the base element stylesheet of the product is for.
+   Colours and type come from the Studio brand tokens, so light and dark follow the
+   theme the root layout sets. What CSS cannot do (wrapping the kit's sign-in text in
+   containers for the naked-text check) is routed in C-006, not worked around here. */
+@layer herbarium-base {
+  :where(body) h1,
+  :where(body) h2,
+  :where(body) h3 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    line-height: 1.15;
+    margin: 0 0 0.75em;
+  }
+  :where(body) h1 {
+    font-size: 2rem;
+  }
+  :where(body) h2 {
+    font-size: 1.5rem;
+  }
+  :where(body) h3 {
+    font-size: 1.2rem;
+  }
+  :where(body) p {
+    font-family: var(--font-body);
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0 0 1em;
+  }
+  :where(body) a[href] {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+  :where(body) label {
+    font-family: var(--font-body);
+    color: var(--ink);
+    display: inline-block;
+    margin: 0 0 0.25rem;
+  }
+  :where(body) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(
+      [type="file"]
+    ):not([type="range"]):not([type="color"]),
+  :where(body) select,
+  :where(body) textarea {
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.75rem;
+  }
+  :where(body) input[type="checkbox"],
+  :where(body) input[type="radio"] {
+    accent-color: var(--accent);
+    width: 1.1em;
+    height: 1.1em;
+  }
+  :where(body) button {
+    font: inherit;
+    color: var(--primary-on);
+    background: var(--primary);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+  }
+  :where(body) table {
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    color: var(--ink);
+  }
+  :where(body) th,
+  :where(body) td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  :where(body) ul:has(> li > :is(a, button, input, select, textarea)),
+  :where(body) ol:has(> li > :is(a, button, input, select, textarea)) {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 1em;
+  }
+  :where(body) fieldset {
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 1rem;
+  }
+  :where(body) legend {
+    font-family: var(--font-body);
+    padding: 0 0.5rem;
+  }
+  :where(body) details {
+    margin: 0 0 1em;
+  }
+  :where(body) summary {
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  :where(body) code {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.9em;
+  }
+  :where(body) hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 1.5rem 0;
+  }
+  :where(body) dl {
+    margin: 0 0 1em;
+  }
+  :where(body) dt {
+    font-weight: 700;
+  }
+  :where(body) dd {
+    margin-left: 1.5rem;
+    margin-bottom: 0.5em;
+  }
+}

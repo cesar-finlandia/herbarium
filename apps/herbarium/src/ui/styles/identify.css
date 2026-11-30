@@ -1,0 +1,47 @@
+/* Identify screen, species details, finds, flora list, More menu. */
+.hb-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hb-identify { max-width: 720px; margin: 0 auto; }
+.hb-identify-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.hb-camera-button, .hb-secondary-button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 8px; font: 700 16px var(--hb-font-display); cursor: pointer; border: 1px solid var(--hb-border); background: var(--hb-bg-elevated); color: var(--hb-text); }
+.hb-camera-button { flex: 1 1 100%; min-height: 64px; font-size: 20px; background: var(--hb-accent); color: var(--hb-accent-contrast); border-color: var(--hb-accent); }
+.hb-camera-button input, .hb-secondary-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.hb-camera-button[aria-disabled="true"], .hb-secondary-button[aria-disabled="true"], .hb-secondary-button:disabled { opacity: 0.55; pointer-events: none; }
+.hb-preview { display: block; width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; background: var(--hb-bg-sunken); }
+.hb-hint { color: var(--hb-text-muted); }
+.hb-error { color: var(--hb-danger, #b3261e); font-weight: 600; }
+.hb-working { font-size: 20px; font-weight: 700; }
+.hb-answer { margin-top: 16px; }
+.hb-name { margin: 0; font: 800 clamp(32px, 9vw, 52px)/1.1 var(--hb-font-display); }
+.hb-scientific { margin: 4px 0 12px; font-size: 18px; color: var(--hb-text-muted); }
+.hb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.hb-chip { padding: 4px 10px; border-radius: 999px; background: var(--hb-accent-soft); font-size: 14px; }
+.hb-details section, .hb-details details { margin-top: 20px; }
+.hb-details h3 { margin: 0 0 6px; }
+.hb-photo-row { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.hb-photo { flex: 0 0 min(260px, 80%); margin: 0; scroll-snap-align: start; }
+.hb-photo img { width: 100%; height: 190px; object-fit: cover; border-radius: 8px; }
+.hb-photo-missing { display: flex; align-items: center; justify-content: center; height: 190px; padding: 12px; text-align: center; border-radius: 8px; background: var(--hb-bg-sunken); color: var(--hb-text-muted); font-size: 14px; }
+.hb-photo figcaption, .hb-credit { font-size: 12px; color: var(--hb-text-muted); }
+.hb-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.hb-facts dt { font-weight: 700; }
+.hb-facts dd { margin: 0; }
+.hb-rules { padding-left: 18px; }
+.hb-rules blockquote { margin: 2px 0 8px; padding-left: 10px; border-left: 3px solid var(--hb-border); color: var(--hb-text-muted); font-size: 14px; }
+.hb-rules li[data-agree] strong { color: var(--hb-accent); }
+.hb-dialog-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.hb-dialog { background: var(--hb-bg-elevated); border-radius: 12px; padding: 16px; width: min(520px, 100%); max-height: 90vh; overflow: auto; }
+.hb-sample-grid { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0; }
+.hb-sample-grid button { display: block; width: 100%; padding: 0; border: 1px solid var(--hb-border); border-radius: 8px; background: transparent; cursor: pointer; overflow: hidden; color: inherit; font: 600 14px var(--hb-font-text); }
+.hb-sample-grid img { display: block; width: 100%; height: 130px; object-fit: cover; }
+.hb-sample-grid span { display: block; padding: 6px; }
+.hb-finds, .hb-flora-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.hb-finds li, .hb-flora-list li { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--hb-border); border-radius: 8px; }
+.hb-finds li > div { flex: 1; }
+.hb-flora-list a { flex: 1; color: inherit; text-decoration: none; }
+.hb-flora-list img, .hb-finds img, .hb-flora-noimg { border-radius: 6px; object-fit: cover; background: var(--hb-bg-sunken); }
+.hb-flora-noimg { display: inline-block; width: 56px; height: 56px; }
+.hb-search input { width: 100%; min-height: 48px; padding: 0 12px; font-size: 16px; border: 1px solid var(--hb-border); border-radius: 8px; background: var(--hb-bg-elevated); color: var(--hb-text); }
+.hb-more { position: relative; }
+.hb-more summary { cursor: pointer; padding: 8px 12px; font: 700 15px var(--hb-font-display); list-style: none; }
+.hb-more-menu { position: absolute; right: 0; top: 100%; z-index: 40; display: grid; gap: 8px; min-width: 180px; padding: 12px; background: var(--hb-bg-elevated); border: 1px solid var(--hb-border); border-radius: 8px; }
+.hb-more-menu button { text-align: left; background: transparent; border: none; padding: 4px 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }

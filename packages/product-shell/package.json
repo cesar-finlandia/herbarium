@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@fp/kernel": "workspace:*",
+    "@fp/sections": "workspace:*",
+    "@fp/ui": "workspace:*",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "react-dom": "^19.2.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts"
+  },
+  "main": "src/index.ts",
+  "name": "@fp/product-shell",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "types": "src/index.ts",
+  "version": "0.1.0"
+}

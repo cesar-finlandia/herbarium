@@ -1,0 +1,936 @@
+{
+  "approvedBy": "Orchestrator",
+  "document": {
+    "events": {},
+    "module": "places",
+    "operations": {
+      "area_pack_plan": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "dayLogId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "places.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "dayLogId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "bytes": 1,
+              "tiles": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLogId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "dayLogId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-29"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tiles": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "tiles",
+            "bytes"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Plans the offline download of the outing area's map tiles (CORE-43).",
+        "usesAi": false
+      },
+      "cluster_pins": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "pins": [
+                {
+                  "specimenId": "id-1",
+                  "state": "draft",
+                  "where": {
+                    "cell": "label",
+                    "coarse": true
+                  }
+                }
+              ],
+              "zoom": 1
+            },
+            "name": "default",
+            "output": {
+              "cells": [
+                "label"
+              ],
+              "clusters": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "pins": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "specimenId": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "state": {
+                    "enum": [
+                      "draft",
+                      "tied",
+                      "awaiting",
+                      "confirmed",
+                      "rejected"
+                    ],
+                    "type": "string"
+                  },
+                  "where": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "cell": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "coarse": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "cell",
+                      "coarse"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "specimenId",
+                  "where",
+                  "state"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "zoom": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "pins",
+            "zoom"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-29"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "cells": {
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "clusters": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "clusters",
+            "cells"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Clusters pins for the zoom level (CORE-39).",
+        "usesAi": false
+      },
+      "coarse_point": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "not_found": {
+            "input": {
+              "specimenId": "id-1"
+            }
+          }
+        },
+        "errors": {
+          "not_found": {
+            "class": "not_found",
+            "code": "places.not_found",
+            "meaning": "The record does not exist for this account.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "specimenId": "id-1"
+            },
+            "name": "default",
+            "output": {
+              "cell": "label",
+              "coarse": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "specimenId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "specimenId"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-17",
+          "N-29"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "cell": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "coarse": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "cell",
+            "coarse"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Returns the point to show: the true cell, or a wide cell for a sensitive record (CORE-28, CORE-39).",
+        "usesAi": false
+      },
+      "describe": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "contractHash": "0",
+              "module": "example",
+              "version": "1.0.0"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "contractHash": {
+              "type": "string"
+            },
+            "module": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "module",
+            "version",
+            "contractHash"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "health": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {},
+            "name": "default",
+            "output": {
+              "dependencies": {},
+              "ready": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 50,
+          "p50": 1,
+          "p95": 5
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "dependencies": {
+              "additionalProperties": {
+                "enum": [
+                  "up",
+                  "down"
+                ],
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "ready": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ready",
+            "dependencies"
+          ],
+          "type": "object"
+        },
+        "post": "none",
+        "pre": "none",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "XS",
+        "summary": "",
+        "usesAi": false
+      },
+      "pins_for_view": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "dayLogId": "id-1",
+              "state": "draft"
+            },
+            "name": "default",
+            "output": {
+              "pins": [
+                {
+                  "specimenId": "id-1",
+                  "state": "draft",
+                  "where": {
+                    "cell": "label",
+                    "coarse": true
+                  }
+                }
+              ],
+              "withheld": 1
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "dayLogId": [
+            "N-29"
+          ],
+          "state": [
+            "N-29"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLogId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "draft",
+                "tied",
+                "awaiting",
+                "confirmed",
+                "rejected"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-29"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "pins": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "specimenId": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "state": {
+                    "enum": [
+                      "draft",
+                      "tied",
+                      "awaiting",
+                      "confirmed",
+                      "rejected"
+                    ],
+                    "type": "string"
+                  },
+                  "where": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "cell": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "coarse": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "cell",
+                      "coarse"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "specimenId",
+                  "where",
+                  "state"
+                ],
+                "type": "object"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "withheld": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "pins",
+            "withheld"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "Returns the pins for a map view with the count withheld for sensitivity (CORE-39).",
+        "usesAi": false
+      },
+      "place_specimen": {
+        "compensation": {
+          "none": "A change is undone by sending the previous value; nothing is deleted without the person's confirmation."
+        },
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {
+          "rejected": {
+            "input": {
+              "dayLogId": "id-1",
+              "latE5": 18000001,
+              "lonE5": 1,
+              "opId": "op-1",
+              "sensitive": true,
+              "specimenId": "id-1",
+              "state": "draft"
+            }
+          }
+        },
+        "errors": {
+          "rejected": {
+            "class": "validation",
+            "code": "places.rejected",
+            "meaning": "The request was refused and nothing was changed.",
+            "retryable": false
+          }
+        },
+        "examples": [
+          {
+            "input": {
+              "dayLogId": "id-1",
+              "latE5": 1,
+              "lonE5": 1,
+              "opId": "op-1",
+              "sensitive": true,
+              "specimenId": "id-1",
+              "state": "draft"
+            },
+            "name": "default",
+            "output": {
+              "cell": "label",
+              "coarse": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "dayLogId": [
+            "N-29"
+          ],
+          "latE5": [
+            "N-29"
+          ],
+          "lonE5": [
+            "N-29"
+          ],
+          "state": [
+            "N-29"
+          ]
+        },
+        "idempotency": {
+          "fields": [
+            "opId"
+          ],
+          "kind": "key"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "dayLogId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "latE5": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "lonE5": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "opId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sensitive": {
+              "type": "boolean"
+            },
+            "specimenId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "draft",
+                "tied",
+                "awaiting",
+                "confirmed",
+                "rejected"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "opId",
+            "specimenId",
+            "sensitive"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 2000,
+          "p50": 60,
+          "p95": 300
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": true,
+        "needs": [
+          "N-29"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "cell": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "coarse": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "cell",
+            "coarse"
+          ],
+          "type": "object"
+        },
+        "post": "The change is applied once for the operation id and the output describes it.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "S",
+        "summary": "Stores where a specimen was found as a grid cell (the true cell, or a wide cell for a sensitive specimen, never the point itself) with its day-log and state; called without a point it updates the state of the pin it already has (CORE-02, CORE-28, CORE-39).",
+        "usesAi": false
+      },
+      "sensitive_policy": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "sensitive": true
+            },
+            "name": "default",
+            "output": {
+              "allowCloud": true,
+              "keepCoordinates": true,
+              "shareCoordinates": true
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {},
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "sensitive": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "sensitive"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-17",
+          "N-29"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "allowCloud": {
+              "type": "boolean"
+            },
+            "keepCoordinates": {
+              "type": "boolean"
+            },
+            "shareCoordinates": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "keepCoordinates",
+            "allowCloud",
+            "shareCoordinates"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "States what a sensitive specimen may do: never the cloud, never stored or shared coordinates (CORE-28).",
+        "usesAi": false
+      },
+      "strip_exif_rules": {
+        "compensation": null,
+        "completionEvent": null,
+        "costMicros": null,
+        "deprecated": null,
+        "errorExamples": {},
+        "errors": {},
+        "examples": [
+          {
+            "input": {
+              "photoRef": "label"
+            },
+            "name": "default",
+            "output": {
+              "fields": [
+                "label"
+              ],
+              "location": "kept"
+            }
+          }
+        ],
+        "exposure": "module",
+        "fieldNeeds": {
+          "location": [
+            "N-17",
+            "N-29"
+          ]
+        },
+        "idempotency": {
+          "kind": "natural"
+        },
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "photoRef": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "photoRef"
+          ],
+          "type": "object"
+        },
+        "latencyMs": {
+          "max": 1000,
+          "p50": 30,
+          "p95": 150
+        },
+        "list": null,
+        "mode": "sync",
+        "mutates": false,
+        "needs": [
+          "N-17",
+          "N-29"
+        ],
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "fields": {
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            "location": {
+              "enum": [
+                "kept",
+                "stripped"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "location",
+            "fields"
+          ],
+          "type": "object"
+        },
+        "post": "Nothing is changed; the output describes the current state.",
+        "pre": "Caller provides the ambient tenant context and an input that matches the schema.",
+        "requiredAction": null,
+        "since": "1.0.0",
+        "size": "M",
+        "summary": "States which metadata fields of an imported photograph are removed before storage (CORE-02).",
+        "usesAi": false
+      }
+    },
+    "rulesHash": null,
+    "schema": 1,
+    "version": "1.2.1"
+  },
+  "hash": "8226445755e7bfd0f282adac600869b79f446378807352827ba3cbeb77ecb0d5",
+  "lockedAt": "2026-11-24T16:15:34.595Z",
+  "module": "places",
+  "rulesHash": null,
+  "schema": 1,
+  "version": "1.2.1"
+}

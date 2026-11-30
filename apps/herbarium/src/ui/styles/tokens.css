@@ -1,0 +1,75 @@
+:root {
+  --hb-bg: #F1F3F5;
+  --hb-bg-elevated: #FFFFFF;
+  --hb-bg-raised: #E8ECEF;
+  --hb-bg-sunken: #E1E6EA;
+  --hb-border: #B9C2CA;
+  --hb-border-strong: #8D99A5;
+  --hb-text: #141B22;
+  --hb-text-muted: #4A5662;
+  --hb-text-inverse: #FFFFFF;
+  --hb-accent: #B53C0C; /* F-43-48: 4.72:1 on --hb-accent-soft (was 4.21:1), 5.81:1 with white text */
+  --hb-accent-hover: #9A3412;
+  --hb-accent-contrast: #FFFFFF;
+  --hb-accent-soft: #FBE3D6;
+  --hb-success: #1F7A4D;
+  --hb-warning: #946200;
+  --hb-danger: #B3261E;
+  --hb-degraded: #5B5F97;
+  --hb-chart-grid: #D5DBE0;
+  --hb-e1: 0 1px 0 0 rgba(20, 27, 34, 0.06);
+  --hb-e2: 0 1px 0 0 rgba(20, 27, 34, 0.07), 0 4px 12px -4px rgba(20, 27, 34, 0.18);
+  --hb-e3: 0 1px 0 0 rgba(20, 27, 34, 0.08), 0 12px 28px -8px rgba(20, 27, 34, 0.25);
+  --hb-font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --hb-font-text: "Inter", "Segoe UI", system-ui, sans-serif;
+  --hb-focus: #2457D6;
+  --hb-chart-1: #C2410C;
+  --hb-chart-2: #2457D6;
+  --hb-chart-3: #0F8B8D;
+  --hb-chart-4: #7C3AED;
+  --hb-chart-5: #B58900;
+  --hb-chart-6: #BE185D;
+}
+
+[data-theme="dark"] {
+  --hb-bg: #12181E;
+  --hb-bg-elevated: #1F2933;
+  --hb-bg-raised: #2A3643;
+  --hb-bg-sunken: #0D1216;
+  --hb-border: #3F4E5C;
+  --hb-border-strong: #52606E;
+  --hb-text: #EEF2F5;
+  --hb-text-muted: #A4B1BD;
+  --hb-text-inverse: #12181E;
+  --hb-accent: #FF8A4C;
+  --hb-accent-hover: #FFA574;
+  --hb-accent-contrast: #1A0B03;
+  --hb-accent-soft: #3A2417;
+  --hb-success: #62CB92;
+  --hb-warning: #F2B04E;
+  --hb-danger: #FF8A80;
+  --hb-degraded: #A9ACE8;
+  --hb-chart-grid: #2A3540;
+  --hb-e1: inset 0 1px 0 0 rgba(238, 242, 245, 0.09);
+  --hb-e2: inset 0 1px 0 0 rgba(238, 242, 245, 0.1), 0 6px 16px -6px rgba(0, 0, 0, 0.55);
+  --hb-e3: inset 0 1px 0 0 rgba(238, 242, 245, 0.12), 0 16px 32px -8px rgba(0, 0, 0, 0.6);
+  --hb-font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --hb-font-text: "Inter", "Segoe UI", system-ui, sans-serif;
+  --hb-focus: #7FA6FF;
+  --hb-chart-1: #FF8A4C;
+  --hb-chart-2: #7FA6FF;
+  --hb-chart-3: #4FD1C5;
+  --hb-chart-4: #B794F4;
+  --hb-chart-5: #E8C547;
+  --hb-chart-6: #F687B3;
+  /* F-43-63b (AXE-01, ruling on C-012 §4): the kit form primitives read the
+     --color-* host tokens (ui/primitives Input/Button/Checkbox, login parts).
+     Their fallbacks are light-ink on white, unreadable on the dark dashboard
+     surfaces. Dark-only: the light theme keeps the kit fallbacks, unchanged. */
+  --color-bg: var(--hb-bg-elevated);
+  --color-fg: var(--hb-text);
+  --color-border: var(--hb-border);
+  --color-accent: var(--hb-accent);
+  --color-accent-contrast: var(--hb-accent-contrast);
+  --color-danger: var(--hb-danger);
+}

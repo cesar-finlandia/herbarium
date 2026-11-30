@@ -1,0 +1,32 @@
+{
+  "name": "@fp/notify",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./inapp-read": "./src/inapp-read.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit --project tsconfig.json",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fp/chassis": "workspace:*",
+    "@fp/data": "workspace:*",
+    "@fp/identity": "workspace:*",
+    "@fp/kernel": "workspace:*",
+    "@fp/observability": "workspace:*",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "vitest": "2.1.4"
+  },
+  "engines": {
+    "node": ">=22.11.0 <23"
+  }
+}

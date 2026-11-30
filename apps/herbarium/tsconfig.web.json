@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "src/app/Header.tsx",
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/app/login/page.tsx",
+    "src/app/signup/page.tsx"
+  ]
+}

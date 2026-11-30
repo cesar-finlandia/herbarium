@@ -1,0 +1,26 @@
+{
+  "name": "@fp/contract",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.11.0 <23"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./testkit": "./src/testkit/index.ts"
+  },
+  "dependencies": {
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@fp/chassis": "workspace:*",
+    "@fp/kernel": "workspace:*",
+    "typescript": "5.6.3",
+    "vitest": "2.1.4"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

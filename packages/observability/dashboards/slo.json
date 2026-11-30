@@ -1,0 +1,8 @@
+{
+  "title": "SLO / Error Budget",
+  "panels": [
+    { "title": "Attainment per SLO", "query": "SELECT sloId, attainment FROM slo_status", "visualization": "timeseries" },
+    { "title": "Burn rate", "query": "SELECT sloId, burnRate FROM slo_status WHERE burnRate > 1", "visualization": "stat" },
+    { "title": "Error budget remaining", "query": "SELECT sloId, errorBudgetRemaining FROM slo_status", "visualization": "bar" }
+  ]
+}

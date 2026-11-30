@@ -1,0 +1,77 @@
+import { z } from "zod";
+import { defineModuleContract } from "@fp/contract";
+
+// The shared vocabulary of Herbarium. Every export is used by two or more modules (specs/modular-product.spec.md section 4).
+
+export const Id = z.string().min(1).max(64);
+export const OpId = z.string().min(1).max(64);
+export const Ts = z.string().datetime().max(40);
+export const Str = z.string().min(1).max(200);
+export const Text = z.string().max(2000);
+export const Int = z.number().int().min(0).max(1000000000);
+export const Ratio = z.number().min(0).max(1);
+export const Cursor = z.string().max(200);
+export const Limit = z.number().int().min(1).max(100);
+
+export const Lane = z.enum(["on_device","in_cloud"]);
+export const Mode = z.enum(["prefer_on_device","only_on_device","prefer_in_cloud","only_in_cloud"]);
+export const Rank = z.enum(["species","genus","family"]);
+export const Organ = z.enum(["leaf","flower","fruit","stem","bark","whole_plant","habitat"]);
+export const Severity = z.enum(["error","warning"]);
+export const IssueRule = z.enum(["required_traits","admits_one_key","verdict_cited","confirmation_present","provenance_stated"]);
+export const SpecimenState = z.enum(["draft","tied","awaiting","confirmed","rejected"]);
+export const ActivityKind = z.enum(["agent","comment","suggestion","validation","confirmation"]);
+
+export const TraitValue = z.object({ trait: Str, value: Str, unit: Str.optional() }).strict();
+export const Route = z.object({ lane: Lane, model: Str }).strict();
+export const Spend = z.object({ costMicros: Int, callId: Id.optional() }).strict();
+export const Provenance = z.object({ via: Route, cost: Spend, at: Ts }).strict();
+export const Citation = z.object({ packId: Id, section: Str, quote: Text }).strict();
+export const IssueWhat = z.object({ rule: IssueRule, severity: Severity, message: Text }).strict();
+export const IssueWhere = z.object({ specimenIds: z.array(Id).max(50), fix: Str.optional() }).strict();
+export const Issue = z.object({ id: Id, what: IssueWhat, where: IssueWhere }).strict();
+export const CandidateNames = z.object({ taxonId: Id, name: Str, authority: Str }).strict();
+export const CandidateMeta = z.object({ family: Str, commonName: Str.optional() }).strict();
+export const Fit = z.object({ agree: Int, total: Int, unseen: z.array(Str).max(50) }).strict();
+export const Candidate = z.object({ names: CandidateNames, meta: CandidateMeta, fit: Fit }).strict();
+export const Pair = z.object({ a: Str, b: Str }).strict();
+export const DiffRow = z.object({ trait: Str, values: Pair, section: Str }).strict();
+export const Size = z.object({ width: Int, height: Int }).strict();
+export const PhotoIn = z.object({ ref: Str, organ: Organ, size: Size }).strict();
+export const TaxonNames = z.object({ name: Str, authority: Str.optional(), commonName: Str.optional() }).strict();
+export const TaxonStats = z.object({ photoCount: Int, hasStatus: z.boolean() }).strict();
+export const TaxonFacts = z.object({ rank: Rank, family: Str, stats: TaxonStats }).strict();
+export const TaxonHead = z.object({ id: Id, names: TaxonNames, facts: TaxonFacts }).strict();
+export const TaxonBody = z.object({ traits: z.array(TraitValue).max(50), similar: z.array(Id).max(50), description: Text.optional() }).strict();
+export const TaxonPage = z.object({ head: TaxonHead, body: TaxonBody, credits: z.array(Str).max(50) }).strict();
+export const Credit = z.object({ licence: Str, attribution: Text }).strict();
+export const PackAbout = z.object({ title: Str, region: Str, credit: Credit }).strict();
+export const PackFiles = z.object({ sizeBytes: Int, photos: Int, updatedAt: Ts }).strict();
+export const PackHead = z.object({ id: Id, about: PackAbout, files: PackFiles }).strict();
+export const DayLabel = z.object({ name: Str, placeName: Str.optional() }).strict();
+export const DayWhen = z.object({ day: Ts, specimenCount: Int }).strict();
+export const DayLogHead = z.object({ id: Id, label: DayLabel, when: DayWhen }).strict();
+export const SpecimenRef = z.object({ dayLogId: Id, createdAt: Ts, photoCount: Int }).strict();
+export const Ident = z.object({ name: Str.optional(), rank: Rank.optional() }).strict();
+export const Flags = z.object({ state: SpecimenState, lane: Lane.optional(), sensitive: z.boolean() }).strict();
+export const SpecimenStatus = z.object({ identity: Ident, flags: Flags }).strict();
+export const SpecimenHead = z.object({ id: Id, ref: SpecimenRef, status: SpecimenStatus }).strict();
+export const Where = z.object({ cell: Str, coarse: z.boolean() }).strict();
+export const Pin = z.object({ specimenId: Id, where: Where, state: SpecimenState }).strict();
+export const RunWhen = z.object({ startedAt: Ts, lane: Lane, outcome: Str }).strict();
+export const RunTally = z.object({ calls: Int, costMicros: Int }).strict();
+export const RunHead = z.object({ id: Id, run: RunWhen, tally: RunTally }).strict();
+export const EventWho = z.object({ kind: ActivityKind, actor: Str, at: Ts }).strict();
+export const EventWhat = z.object({ text: Text, specimenId: Id.optional() }).strict();
+export const ActivityEvent = z.object({ id: Id, who: EventWho, what: EventWhat }).strict();
+export const MemberWho = z.object({ displayName: Str, role: z.enum(["owner","member"]) }).strict();
+export const Member = z.object({ id: Id, who: MemberWho, since: Ts }).strict();
+export const LaneSettings = z.object({ defaultLane: Mode, forestMode: z.boolean() }).strict();
+export const LimitSettings = z.object({ dailyCloudCap: Int, retentionDays: Int }).strict();
+export const SettingsView = z.object({ lanes: LaneSettings, limits: LimitSettings, sensitiveDefault: z.boolean() }).strict();
+export const SpendAmount = z.object({ costMicros: Int, calls: Int }).strict();
+export const SpendRow = z.object({ day: Ts, account: Str, spend: SpendAmount }).strict();
+export const Milestone = z.object({ kind: Str, at: Ts, text: Str }).strict();
+export const FieldCheck = z.object({ item: z.enum(["shell","model","packs","sync"]), ready: z.boolean(), detail: Str }).strict();
+
+export const contract = defineModuleContract({ module: "vocab", version: "1.0.0", operations: {}, events: {} });

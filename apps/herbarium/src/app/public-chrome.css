@@ -1,0 +1,84 @@
+/* Public chrome of Herbarium (DP-LANDING, ruling C-006): the shell header drawn on
+   marketing and auth pages. No app shell loads on these routes, so the product styles
+   its own header from the Studio brand tokens. Scoped to .tk-site-header, which the
+   dashboard never renders: dashboard styling is untouched. */
+.tk-site-header {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.tk-site-header a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.tk-site-header a:hover {
+  text-decoration: underline;
+}
+/* Ruling 010 §2: the public routes' bare text links share the brand primary
+   (Header maps --k-accent to it on public routes, the colour of the landing's
+   calls to action): sign-in page, Studio page and the marketing footer. One
+   unlayered rule, so it wins over layered kit rules, and it names no element
+   the dashboard renders (no data-bare-page, .ls-page or footer there), so the
+   dashboard is untouched. Contrast (--k-accent on paper): 4.85 light, 4.70
+   dark — AA in both themes. The base state carries no underline; hover and
+   keyboard focus underline the link. */
+[data-bare-page] a[href]:not([class]),
+.ls-page a[href]:not([class]),
+footer a[href]:not([class]) {
+  color: var(--k-accent);
+  text-decoration: none;
+}
+[data-bare-page] a[href]:not([class]):hover,
+[data-bare-page] a[href]:not([class]):focus-visible,
+.ls-page a[href]:not([class]):hover,
+.ls-page a[href]:not([class]):focus-visible,
+footer a[href]:not([class]):hover,
+footer a[href]:not([class]):focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* F-43-60 (ruling on C-011 §5): `/` in dark mode fails AXE color-contrast on two
+   surfaces that share the landing's accent override above. The Studio brand file
+   (`studio/brand.generated.ts`, @studio-managed, sha256-pinned, another lane's
+   uncommitted work in flight) paints both with dark `primary` #e74d0e: the six
+   `.ls-card h3` title links on the dark card surface #271f1b (4.21:1) and the
+   footer links on the footer's white strip #ffffff (3.84:1). No one colour can
+   cover both surfaces, so each surface keeps its own AA orange from the same
+   family F-43-48 established, dark theme only — the light theme does not change.
+   Cards: #FF8A4C on #271f1b (≈7:1). Footer: #B53C0C on #ffffff (5.81:1).
+   Unlayered and more specific than the override above, so they win; no
+   generated, brand or kit file is touched. */
+html[data-theme="dark"] .ls-page .ls-card h3 a[href] {
+  color: #ff8a4c;
+}
+/* The landing renders two footers on different surfaces: the Studio footer
+   (.ls-footer) on dark paper #1b1513 and the site footer on a white strip
+   #ffffff. Each keeps its own AA orange. */
+html[data-theme="dark"] .ls-page footer.ls-footer a[href]:not([class]) {
+  color: #ff8a4c;
+}
+html[data-theme="dark"] footer:not(.ls-footer) a[href]:not([class]) {
+  color: #b53c0c;
+}
+/* On one-hand screens the shell nav's three links crush to unreadable stubs
+   ("A. L. D…"): the shell sets its own inline overflow, so the product hides the
+   duplicate nav here instead. About, Log in and Dashboard all stay one tap away
+   in the footer; Log in, Sign up and the hero action stay visible up top. */
+@media (max-width: 35rem) {
+  .tk-site-header-nav {
+    display: none !important;
+  }
+}
+.tk-site-header .tk-button {
+  font: inherit;
+  background: var(--primary);
+  color: var(--primary-on);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+}

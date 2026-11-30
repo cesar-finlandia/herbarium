@@ -1,0 +1,7 @@
+{
+  "title": "Funnel",
+  "panels": [
+    { "title": "Funnel counts", "query": "SELECT name, COUNT(*) FROM obs_analytics_events GROUP BY name ORDER BY FUNNEL_STAGES order", "visualization": "bar" },
+    { "title": "Conversion rates", "query": "SELECT funnelConversion(counts) FROM analytics", "visualization": "table" }
+  ]
+}
