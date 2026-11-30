@@ -1,0 +1,10 @@
+﻿{
+    "appId":  "app.herbarium.field",
+    "appName":  "Herbarium",
+    "webDir":  "www",
+    "server":  {
+                   "url":  "https://herbarium-573089466125.us-east5.run.app",
+                   "cleartext":  false,
+                   "androidScheme":  "https"
+               }
+}

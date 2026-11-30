@@ -1,0 +1,11 @@
+flowchart LR
+  P["Person with a phone<br/>photographs a plant"] --> APP["Herbarium app<br/>Android shell and web app"]
+  APP -->|"one photo"| FAL["Firebase AI Logic<br/>hybrid inference"]
+  RC["Remote Config<br/>chooses the model"] --> FAL
+  AC["App Check<br/>protects the endpoint"] --> FAL
+  FAL -->|"browser supports it"| NANO["Gemini Nano<br/>on the device"]
+  FAL -->|"otherwise"| CLOUD["Gemini<br/>in the cloud"]
+  NANO --> CAT
+  CLOUD --> CAT["Catalog check<br/>5,241 plants, plain text<br/>cached on the device"]
+  CAT --> OUT["Name, certainty<br/>and evidence"]
+  CR["Cloud Run<br/>hosts the web app and sign-in"] -.-> APP

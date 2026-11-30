@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Herbarium</string>
+    <string name="title_activity_main">Herbarium</string>
+    <string name="package_name">app.herbarium.field</string>
+    <string name="custom_url_scheme">app.herbarium.field</string>
+</resources>

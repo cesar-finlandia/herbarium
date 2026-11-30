@@ -85,6 +85,9 @@ export default function Page(props: { params: Record<string, string> }): JSX.Ele
   async function identify(blob: Blob): Promise<void> {
     setSetupError(null);
     try {
+      setStep("Reading your photo. This can take a few seconds on a phone...");
+      setPhase({ name: "working", preview: "" });
+      await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 30)));
       const shrunk = await shrinkToJpeg(blob);
       setStep("Looking at the plant...");
       setPhase({ name: "working", preview: shrunk.url });
@@ -130,7 +133,7 @@ export default function Page(props: { params: Record<string, string> }): JSX.Ele
   }
 
   const busy = phase.name === "working";
-  const preview = phase.name === "idle" ? null : phase.preview;
+  const preview = phase.name === "idle" || phase.preview === "" ? null : phase.preview;
   return (
     <div className="hb-identify">
       <h1 className="hb-sr-only">Identify a plant</h1>
@@ -150,13 +153,13 @@ export default function Page(props: { params: Record<string, string> }): JSX.Ele
       {setupError === null ? null : (
         <p role="alert" className="hb-error">{setupError}</p>
       )}
-      {preview === null ? (
+      {preview === null && phase.name !== "working" ? (
         <p className="hb-hint">Point the camera at a plant. Its name appears here in a few seconds.</p>
-      ) : (
+      ) : preview === null ? null : (
         <img className="hb-preview" src={preview} alt="The photo being identified" />
       )}
       {phase.name === "working" ? (
-        <p role="status" className="hb-working">{step}</p>
+        <p role="status" className="hb-working"><span className="hb-spinner" aria-hidden="true" />{step}</p>
       ) : null}
       {phase.name === "done" ? <Answer result={phase.result} catalogSize={ready.current?.index.species.length ?? 0} /> : null}
       {samplesOpen ? <SamplesDialog samples={SAMPLES} onPick={(n) => void onSample(n)} onClose={() => setSamplesOpen(false)} /> : null}

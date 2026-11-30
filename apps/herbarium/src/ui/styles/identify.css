@@ -45,3 +45,6 @@
 .hb-more summary { cursor: pointer; padding: 8px 12px; font: 700 15px var(--hb-font-display); list-style: none; }
 .hb-more-menu { position: absolute; right: 0; top: 100%; z-index: 40; display: grid; gap: 8px; min-width: 180px; padding: 12px; background: var(--hb-bg-elevated); border: 1px solid var(--hb-border); border-radius: 8px; }
 .hb-more-menu button { text-align: left; background: transparent; border: none; padding: 4px 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
+.hb-working{display:flex;align-items:center;gap:.75rem;justify-content:center}
+.hb-spinner{width:1.5rem;height:1.5rem;border:3px solid #cfd8cf;border-top-color:#2f6b3a;border-radius:50%;animation:hb-spin .9s linear infinite;flex:none}
+@keyframes hb-spin{to{transform:rotate(360deg)}}
