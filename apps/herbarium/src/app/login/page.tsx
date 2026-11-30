@@ -9,7 +9,7 @@ export default async function LoginPage({
 }): Promise<React.JSX.Element> {
   const params = await searchParams;
   const raw = Array.isArray(params.returnTo) ? params.returnTo[0] : params.returnTo;
-  const returnTo = typeof raw === "string" && raw.startsWith("/") && !raw.startsWith("//") ? raw : undefined;
+  const returnTo = typeof raw === "string" && raw.startsWith("/") && !raw.startsWith("//") ? raw : "/dashboard";
   // A sign-in page is bare (audit §9, DP-LANDING ruling C-006 for "/"): it has no
   // app shell, so it owes neither an explainer nor tour anchors. The kit screen
   // itself is owned by @fp/product-shell and stays untouched. The marker sits on

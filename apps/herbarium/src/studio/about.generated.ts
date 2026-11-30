@@ -1,6 +1,5 @@
-// @studio-managed v1 sha256:bdd4e7701ea204a21eded0abec6c11af590fd8b797d538a34391f8a1721d3e1a
+// @studio-managed v1 sha256:ec6e78819113e5dec8830fbe22ba0ab1eddef9d5e12c7762f0005cd192000b8f
 import type { LandingDoc } from "@fp/sections";
-
 export const ABOUT_DOC: LandingDoc = {
   "version": 1,
   "sections": [
@@ -10,8 +9,8 @@ export const ABOUT_DOC: LandingDoc = {
       "props": {
         "title": "About Herbarium",
         "paragraphs": [
-          "Herbarium — Every name comes with evidence",
-          "Herbarium is a field botany notebook: it reads the traits of a specimen on your device, checks them against a published key and admits a name only with its evidence."
+          "Herbarium: name a plant from one photo",
+          "Herbarium names a plant from a photograph. A model reads the photo on your device when Chrome has Gemini Nano, or in the cloud through Firebase AI Logic, and the app compares the candidates with the photographs of its catalog of about 5,200 plants before it shows a name. A plant outside the catalog is reported as not recognized."
         ]
       }
     }

@@ -9,6 +9,6 @@ export default async function SignupPage({
 }): Promise<React.JSX.Element> {
   const params = await searchParams;
   const raw = Array.isArray(params.returnTo) ? params.returnTo[0] : params.returnTo;
-  const returnTo = typeof raw === "string" && raw.startsWith("/") && !raw.startsWith("//") ? raw : undefined;
+  const returnTo = typeof raw === "string" && raw.startsWith("/") && !raw.startsWith("//") ? raw : "/dashboard";
   return <SignupScreen lang="en" brandName={BRAND.name} {...(returnTo === undefined ? {} : { returnTo })} />;
 }

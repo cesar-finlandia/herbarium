@@ -47,7 +47,7 @@ export async function shrinkToJpeg(blob: Blob): Promise<{ bytes: Uint8Array; thu
 async function prefersDevice(): Promise<boolean> {
   if (typeof location !== "undefined" && new URLSearchParams(location.search).get("lane") === "cloud") return false;
   const scope = globalThis as { LanguageModel?: { availability?: (options?: unknown) => Promise<string> }; Capacitor?: unknown };
-  if (scope.Capacitor !== undefined) return true;
+  // The Android app is the hosted site in a WebView: no Prompt API there, so the cloud model answers first.
   const api = scope.LanguageModel;
   if (api === undefined || typeof api.availability !== "function") return false;
   try {

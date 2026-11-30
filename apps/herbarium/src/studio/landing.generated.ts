@@ -1,6 +1,5 @@
-// @studio-managed v1 sha256:b45b5430835bdc3949b2d0e80c9cdf5215ce020906112e2fc7d3ad948ee54685
+// @studio-managed v1 sha256:015c4bcd334106d74599b09b42508c66932489296bb8d1161609bda5b3007ec3
 import type { LandingDoc } from "@fp/sections";
-
 export const LANDING_DOC: LandingDoc = {
   "version": 1,
   "sections": [
@@ -8,15 +7,15 @@ export const LANDING_DOC: LandingDoc = {
       "id": "hero",
       "type": "hero",
       "props": {
-        "headline": "Photograph the plant. The app reads its traits and proves the match.",
-        "sub": "For botanists out of signal range: see which traits match a published key, and keep that evidence with every record.",
+        "headline": "Photograph a plant. See its name.",
+        "sub": "Herbarium names a plant from one photo and shows the evidence: where the answer was read, how sure the app is, and the plant's details below.",
         "primaryCta": {
-          "label": "Open the dashboard",
+          "label": "Open the app",
           "href": "/login"
         },
         "imageSlot": "hero",
         "variant": "centered",
-        "proof": "Free to sign up. You make the final call on every name.",
+        "proof": "Free to sign up. Try it with four sample photos.",
         "imageAlt": "Dew-covered fern frond unfurling on a mossy forest floor at dawn beside an orange surveyor flag"
       }
     },
@@ -24,23 +23,23 @@ export const LANDING_DOC: LandingDoc = {
       "id": "reasons",
       "type": "featureGrid",
       "props": {
-        "title": "A name is only as good as the traits behind it",
+        "title": "A name you can check",
         "items": [
           {
-            "title": "Made for places with no signal",
-            "body": "Photograph plants, check them against your keys and confirm records offline. If your browser has a built-in AI model, it reads the photo on your device too."
+            "title": "The name comes first",
+            "body": "Take or choose a photo and the name appears large, with the family, how long it took and where it ran."
           },
           {
-            "title": "You can check the answer",
-            "body": "Each candidate shows how many traits of the key agree, such as 7 of 8, and a trait you have not seen yet. No unexplained match score."
+            "title": "On your device or in the cloud",
+            "body": "Where Chrome has Gemini Nano, the photo is read on your device. Otherwise Gemini in the cloud reads it. Each answer says which."
           },
           {
-            "title": "You decide when the cloud helps",
-            "body": "By default the cloud is asked only when more than one species still fits. You can change that, or keep everything on the device. Each record shows where it was read."
+            "title": "Compared with real photographs",
+            "body": "Before a name is shown, your photo is set beside catalog photographs of the candidates. A close match is marked Possibly, and a plant the catalog lacks is reported as not recognized."
           },
           {
-            "title": "Sensitive plants stay protected",
-            "body": "Mark a specimen sensitive and its photos are never sent to the cloud. Its exact spot is never saved, only a wide area around it."
+            "title": "Details that work offline",
+            "body": "The text of about 5,200 plants is kept on your device after the first visit, so a plant card opens without a signal."
           }
         ]
       }
@@ -49,19 +48,19 @@ export const LANDING_DOC: LandingDoc = {
       "id": "how",
       "type": "howItWorks",
       "props": {
-        "title": "From photo to confirmed record in three steps",
+        "title": "From photo to plant card in three steps",
         "steps": [
           {
             "title": "Photograph it",
-            "body": "Take photos of the leaf, the flower or another part, and tag which part each one shows."
+            "body": "Take a photo of a leaf, a flower or a cone, or choose one. Or press Upload Sample to try the app."
           },
           {
-            "title": "Check the traits",
-            "body": "See which species in your key still fit, how many traits agree for each, and what you have not seen yet."
+            "title": "Read the name",
+            "body": "See the name, the family, how sure the app is and the other plants it weighed."
           },
           {
-            "title": "Make the call",
-            "body": "Compare candidates side by side, then confirm a name or reject it with a note. Nothing is confirmed for you."
+            "title": "Read about it",
+            "body": "Open the card for photographs with credits, a description and links to Wikipedia."
           }
         ]
       }
@@ -70,10 +69,10 @@ export const LANDING_DOC: LandingDoc = {
       "id": "cta-steps",
       "type": "cta",
       "props": {
-        "headline": "Start with one plant",
-        "body": "Add a published key, photograph a plant and check it trait by trait.",
+        "headline": "Try it with a sample photo",
+        "body": "Open the app, press Upload Sample and watch a name appear.",
         "button": {
-          "label": "Open the dashboard",
+          "label": "Open the app",
           "href": "/login"
         }
       }
@@ -82,26 +81,26 @@ export const LANDING_DOC: LandingDoc = {
       "id": "feature-plate",
       "type": "splitFeature",
       "props": {
-        "title": "When two species look alike, compare them",
-        "body": "Herbarium puts two candidates side by side with your photo, highlights a trait that differs and names the key section behind it. You make the call.",
+        "title": "Honest when it is not sure",
+        "body": "Herbarium shows what it knows and what it does not. It never invents a name for a plant outside its catalog.",
         "bullets": [
-          "A tie stays marked as a tie until it is settled",
-          "A cloud answer must cite at least two sections of the key",
-          "Sensitive specimens are never sent for a cloud answer"
+          "A close match is marked Possibly, with the other plants it weighed",
+          "A plant outside the catalog is reported as not recognized, with the size of the database",
+          "The catalog holds about 5,200 plants of Finland and the United States and keeps growing"
         ],
-        "imageSlot": "screen-2",
+        "imageSlot": "screen-1",
         "imageSide": "left",
-        "imageAlt": "A tied record in Herbarium, listing the traits read from the leaf"
+        "imageAlt": "The Identify screen naming a Christmas rose, with its family, the time it took and how sure the app is"
       }
     },
     {
       "id": "cta-plate",
       "type": "cta",
       "props": {
-        "headline": "Stop guessing between lookalikes",
-        "body": "Compare them trait by trait, with the published key behind every difference.",
+        "headline": "Know what you are looking at",
+        "body": "Photograph a plant and read its card.",
         "button": {
-          "label": "Open the dashboard",
+          "label": "Open the app",
           "href": "/login"
         }
       }
@@ -110,18 +109,23 @@ export const LANDING_DOC: LandingDoc = {
       "id": "screens",
       "type": "productScreens",
       "props": {
-        "title": "Your evidence stays with the record",
+        "title": "The app, screen by screen",
         "sub": "Screens from the running app.",
         "screens": [
           {
-            "label": "Home",
-            "caption": "Your outing's progress, what is ready for the field and your latest records.",
+            "label": "Identify",
+            "caption": "The name first, then where it was read and how sure the app is.",
             "imageSlot": "screen-1"
           },
           {
-            "label": "A tie",
-            "caption": "More than one species still fits, so the record stays open with the traits that were read.",
+            "label": "Plant card",
+            "caption": "Photographs with credits, a description, quick facts and links to Wikipedia.",
             "imageSlot": "screen-2"
+          },
+          {
+            "label": "Flora",
+            "caption": "Search the catalog by common or scientific name.",
+            "imageSlot": "screen-3"
           }
         ]
       }
@@ -130,37 +134,27 @@ export const LANDING_DOC: LandingDoc = {
       "id": "grid",
       "type": "featureGrid",
       "props": {
-        "title": "Everything for an outing",
+        "title": "Three screens, nothing else",
         "items": [
           {
-            "title": "Records",
-            "body": "Every specimen with its traits and status. Export a day as a record pack or a Darwin Core file.",
-            "href": "/dashboard/records"
+            "title": "Identify",
+            "body": "Take or choose a photo, or press Upload Sample. The name appears first.",
+            "href": "/dashboard"
+          },
+          {
+            "title": "My finds",
+            "body": "The plants you identified, kept on your device.",
+            "href": "/dashboard/finds"
           },
           {
             "title": "Flora",
-            "body": "Browse the species in your keys by family and genus. Each key keeps its source, licence and credits.",
+            "body": "Search about 5,200 plants and open any plant card.",
             "href": "/dashboard/flora"
           },
           {
-            "title": "Map",
-            "body": "See your records on a map, coloured by status. Sensitive ones appear only as a wide area.",
-            "href": "/dashboard/map"
-          },
-          {
-            "title": "Sync",
-            "body": "Send your records to your account and open them on another device. Your photos are not uploaded by sync.",
-            "href": "/dashboard/records"
-          },
-          {
-            "title": "Outing sheet",
-            "body": "List the families or species you are looking for and watch them tick off as you confirm records.",
-            "href": "/dashboard/outing"
-          },
-          {
-            "title": "Ready for the field",
-            "body": "Before you lose signal, see whether the app, the model, your keys and your sync are ready.",
-            "href": "/dashboard/ready"
+            "title": "Plant cards",
+            "body": "Photographs with credit, a description, quick facts and links, with the text available offline.",
+            "href": "/dashboard/flora"
           }
         ]
       }
@@ -169,10 +163,10 @@ export const LANDING_DOC: LandingDoc = {
       "id": "video",
       "type": "videoEmbed",
       "props": {
-        "title": "See Herbarium on an outing",
-        "caption": "The walkthrough will show a plant read with the network off, a tie being settled and the day on the map.",
+        "title": "See Herbarium name a plant",
+        "caption": "The walkthrough shows a photo named on the device, a look-alike compared in the cloud, and a plant card opened offline.",
         "posterSlot": "screen-1",
-        "pendingLabel": "Marketing video coming soon"
+        "pendingLabel": "Video coming soon"
       }
     },
     {
@@ -183,23 +177,27 @@ export const LANDING_DOC: LandingDoc = {
         "items": [
           {
             "q": "Do I need an account?",
-            "a": "Yes. Sign up with your email address and we mail you a link. Your account starts empty and holds only what you add."
+            "a": "Yes. Sign up with your email address and a confirmation code is mailed to you. Signing up is free."
           },
           {
-            "q": "Does it work with no signal?",
-            "a": "Once the app is saved on your device, you can photograph, check traits against your keys and confirm records offline. Sync and cloud answers need a connection."
+            "q": "Does it work without a connection?",
+            "a": "The text of every plant card is kept on your device after the first visit, so cards open offline. Naming a photo needs Chrome with Gemini Nano on the device, or a connection to the cloud model."
           },
           {
-            "q": "Can it read photos offline in any browser?",
-            "a": "No. That needs a browser with a built-in AI model, and Ready for the field tells you whether yours has one. Without it, you can choose to read photos in the cloud when you are online. Sensitive photos are never sent."
+            "q": "Where does my photo go?",
+            "a": "On a device with Gemini Nano the photo is read on the device. When the cloud model is used, the photo is sent to Gemini through Firebase AI Logic for that answer. The app keeps your photos on your device only."
           },
           {
             "q": "Which plants does it cover?",
-            "a": "Only the ones in the keys you add. Herbarium starts with no species. Import a published key you are allowed to use, with its source, licence and credits."
+            "a": "About 5,200 plants: the most recorded plants of Finland and about 5,000 plants of the United States. A plant outside the catalog is reported as not recognized."
+          },
+          {
+            "q": "How sure is the answer?",
+            "a": "The app compares your photo with catalog photographs and says how sure it is. One photo cannot always tell look-alike plants apart, so it shows the other plants it weighed."
           },
           {
             "q": "Does it tell me what is safe to eat or touch?",
-            "a": "No. Herbarium never advises eating or touching a plant. It records the evidence for a name."
+            "a": "No. Herbarium never advises eating or touching a plant."
           },
           {
             "q": "What does it cost?",
@@ -212,10 +210,10 @@ export const LANDING_DOC: LandingDoc = {
       "id": "start",
       "type": "cta",
       "props": {
-        "headline": "Keep the evidence with your next find",
-        "body": "Sign up with your email address, add a key and photograph your first plant.",
+        "headline": "Name your next plant",
+        "body": "Open the app and photograph a plant.",
         "button": {
-          "label": "Open the dashboard",
+          "label": "Open the app",
           "href": "/login"
         }
       }

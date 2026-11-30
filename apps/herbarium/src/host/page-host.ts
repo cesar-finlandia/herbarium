@@ -26,7 +26,7 @@ import type { PhotoLookup } from "./ai-port.js";
 import { initFirebase } from "./firebase.js";
 import type { FirebaseHost } from "./firebase.js";
 import { STRINGS } from "../ui/strings.js";
-import { selectModelSdk } from "../android/model.js"; /* DP-ANDROID-NATIVE WU-06: the model port takes its SDK from the app when inside it */
+// (the native model plugin is not used: see effectiveSdk below) /* DP-ANDROID-NATIVE WU-06: the model port takes its SDK from the app when inside it */
 
 export const PAGE_HOST_DEFAULT_CLOUD_MODEL = "gemini-2.0-flash";
 export const PAGE_HOST_MAX_IMAGES = 6;
@@ -240,7 +240,8 @@ export async function createPageAi(deps: PageAiDeps): Promise<AiPort> {
   }
 
   const dayStart = now().slice(0, 10);
-  const effectiveSdk = selectModelSdk({ firebaseSdk: sdk });
+  // The web SDK serves the browser and the Android app alike: the app is the hosted site in a WebView, and the native model plugin is not built into it.
+  const effectiveSdk = sdk;
   const client: HybridClient = createHybrid({
     sdk: effectiveSdk,
     initialMode: "PREFER_ON_DEVICE",
